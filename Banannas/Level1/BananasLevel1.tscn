@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://rx668ipty0t7"]
 
 [ext_resource type="Script" uid="uid://d4dlsipulgwp1" path="res://EditorScripts/PyxelEditTilemapImporter.gd" id="1_6lfgo"]
-[ext_resource type="TileSet" uid="uid://dabpbm4fnw4v6" path="res://Banannas/Tiles/BananasTileset.tres" id="2_j2uff"]
+[ext_resource type="TileSet" uid="uid://dabpbm4fnw4v6" path="res://Banannas/Tiles/BananasPlaceholderTileset.tres" id="2_j2uff"]
 
 [node name="BananaLevel1" type="Node2D" unique_id=988144185]
 

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dapydcxccqlkh"
-path="res://.godot/imported/Placeholder.png-a7bb3b81c3f8aa7b36b4a93fa364329f.ctex"
+path="res://.godot/imported/PlaceholderSpritesheet.png-15bde5cb18ae167715f709b1c77eef73.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Banannas/Tiles/Placeholder.png"
-dest_files=["res://.godot/imported/Placeholder.png-a7bb3b81c3f8aa7b36b4a93fa364329f.ctex"]
+source_file="res://Common/PlaceholderSpritesheet.png"
+dest_files=["res://.godot/imported/PlaceholderSpritesheet.png-15bde5cb18ae167715f709b1c77eef73.ctex"]
 
 [params]
 
