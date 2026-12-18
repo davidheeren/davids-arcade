@@ -10,7 +10,7 @@ height = 28.0
 [node name="BananasPlayer" type="CharacterBody2D" unique_id=578887526 node_paths=PackedStringArray("sprite")]
 script = ExtResource("1_5dg17")
 speed = 150
-jumpSpeed = 210
+jumpSpeed = 260
 sprite = NodePath("AnimatedSprite2D")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=842601445]
