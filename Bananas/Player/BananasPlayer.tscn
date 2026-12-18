@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://b6806uc40g1b4"]
+
+[ext_resource type="Script" uid="uid://cickqyyo8t3wj" path="res://Bananas/Player/BananasPlayer.cs" id="1_5dg17"]
+[ext_resource type="SpriteFrames" uid="uid://dxrwf8015lnkn" path="res://Bananas/Player/BananasCharacterFrames.tres" id="1_xma8c"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_iaskr"]
+radius = 8.0
+height = 28.0
+
+[node name="BananasPlayer" type="CharacterBody2D" unique_id=578887526 node_paths=PackedStringArray("sprite")]
+script = ExtResource("1_5dg17")
+speed = 150
+jumpSpeed = 210
+sprite = NodePath("AnimatedSprite2D")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=842601445]
+position = Vector2(0, 2)
+shape = SubResource("CapsuleShape2D_iaskr")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1035318862]
+sprite_frames = ExtResource("1_xma8c")
+animation = &"idle"

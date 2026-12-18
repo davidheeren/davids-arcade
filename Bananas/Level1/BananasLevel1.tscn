@@ -4,6 +4,7 @@
 [ext_resource type="TileSet" uid="uid://dabpbm4fnw4v6" path="res://Common/PlaceholderTileset.tres" id="2_8mpkg"]
 [ext_resource type="TileSet" uid="uid://b2otiux7wkuu7" path="res://Bananas/Tiles/BananasTileset.tres" id="3_8mpkg"]
 [ext_resource type="Texture2D" uid="uid://qyotcbiibqkn" path="res://Bananas/Tiles/BananasBox.png" id="4_gswtw"]
+[ext_resource type="PackedScene" uid="uid://b6806uc40g1b4" path="res://Bananas/Player/BananasPlayer.tscn" id="5_cb2k6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cb2k6"]
 size = Vector2(26, 24)
@@ -47,3 +48,6 @@ texture = ExtResource("4_gswtw")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Box" unique_id=822931108]
 shape = SubResource("RectangleShape2D_cb2k6")
+
+[node name="BananasPlayer" parent="." unique_id=578887526 instance=ExtResource("5_cb2k6")]
+position = Vector2(64, -152)
