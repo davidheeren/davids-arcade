@@ -9,6 +9,7 @@ height = 28.0
 
 [node name="BananasPlayer" type="CharacterBody2D" unique_id=578887526 node_paths=PackedStringArray("sprite")]
 collision_mask = 3
+platform_on_leave = 2
 script = ExtResource("1_5dg17")
 speed = 150
 jumpSpeed = 275
