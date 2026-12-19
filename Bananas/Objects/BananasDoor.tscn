@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://ds61o6dpvrycd"]
+
+[ext_resource type="Texture2D" uid="uid://x4fhci5gj7rs" path="res://Bananas/Tiles/BananasDoor.png" id="1_yisyb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dfjj4"]
+size = Vector2(28, 32)
+
+[node name="Door" type="Area2D" unique_id=2112859373]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2042801450]
+shape = SubResource("RectangleShape2D_dfjj4")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=711257568]
+texture = ExtResource("1_yisyb")
