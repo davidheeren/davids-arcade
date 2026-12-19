@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://dqrdsy6kig5ny"]
+
+[ext_resource type="Texture2D" uid="uid://dhojfdjldbo06" path="res://Bananas/Backkground/FantasyField-BgLayer2.png" id="1_jnvqx"]
+[ext_resource type="Texture2D" uid="uid://dyit36swjjeqn" path="res://Bananas/Backkground/FantasyField-BgLayer3.png" id="2_w543t"]
+[ext_resource type="Texture2D" uid="uid://t1g106kj63jl" path="res://Bananas/Backkground/FantasyField-BgLayer5.png" id="3_pmq6g"]
+[ext_resource type="Texture2D" uid="uid://c444riueqbpgk" path="res://Bananas/Backkground/FantasyField-BgLayer6.png" id="4_x7jd3"]
+
+[node name="Background" type="Node2D" unique_id=1616600947]
+
+[node name="CloudsBig" type="Parallax2D" parent="." unique_id=196318471]
+scroll_scale = Vector2(0.5, 0)
+scroll_offset = Vector2(0, 136)
+repeat_size = Vector2(640, 0)
+autoscroll = Vector2(10, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="CloudsBig" unique_id=1448268504]
+texture = ExtResource("1_jnvqx")
+
+[node name="Ground1" type="Parallax2D" parent="." unique_id=458796000]
+scroll_scale = Vector2(0.6, 0)
+scroll_offset = Vector2(0, 290)
+repeat_size = Vector2(640, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Ground1" unique_id=181994662]
+texture = ExtResource("2_w543t")
+
+[node name="Ground2" type="Parallax2D" parent="." unique_id=1725108235]
+scroll_scale = Vector2(0.7, 0)
+scroll_offset = Vector2(0, 360)
+repeat_size = Vector2(640, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Ground2" unique_id=127994440]
+texture = ExtResource("3_pmq6g")
+
+[node name="Ground3" type="Parallax2D" parent="." unique_id=1942603534]
+scroll_scale = Vector2(0.8, 0)
+scroll_offset = Vector2(0, 412)
+repeat_size = Vector2(640, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Ground3" unique_id=341699077]
+texture = ExtResource("4_x7jd3")
