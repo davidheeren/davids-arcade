@@ -48,7 +48,14 @@ public partial class BananasPlayer : CharacterBody2D
 
         // Gravity
         if (!IsOnFloor() && Velocity.Y < 500)
-            Velocity += GetGravity() * (float)delta;
+        {
+            Vector2 gravity = GetGravity();
+            if (Velocity.Y < 0 && -Velocity.Y < jumpSpeed / 3.0f)
+                gravity *= 0.75f;
+            else if (Velocity.Y > jumpSpeed / 3.0f * 2.0f)
+                gravity *= 1.25f;
+            Velocity += gravity * (float)delta;
+        }
 
         // Jump
         if (Input.IsActionJustPressed("action_1") && IsOnFloor())
@@ -59,7 +66,11 @@ public partial class BananasPlayer : CharacterBody2D
 
         // Cancel jump
         if (Input.IsActionJustReleased("action_1") && Velocity.Y < 0)
-            Velocity = new Vector2(Velocity.X, Velocity.Y / 2);
+        {
+            // Velocity = new Vector2(Velocity.X, Velocity.Y / 2);
+            float newSpeed = Velocity.Y + jumpSpeed / 2;
+            Velocity = new Vector2(Velocity.X, Mathf.Min(newSpeed, 0));
+        }
 
         // Flip sprite
         if (Velocity.X > 0)
