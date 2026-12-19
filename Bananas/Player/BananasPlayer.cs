@@ -90,5 +90,9 @@ public partial class BananasPlayer : CharacterBody2D
     {
         dead = true;
         sprite.Play("die");
+        sprite.AnimationFinished += () =>
+        {
+            GetTree().ReloadCurrentScene();
+        };
     }
 }
