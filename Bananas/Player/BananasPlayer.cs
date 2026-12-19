@@ -12,6 +12,11 @@ public partial class BananasPlayer : CharacterBody2D
     [Export] AnimatedSprite2D sprite;
     [Export] Area2D hitbox;
 
+    // Per scene
+    [Export] int currentLevelIdx;
+    [Export(PropertyHint.File, "*.tscn")]
+    string nextLevelPath;
+
     bool dead;
 
     Timer jumpTimer;
@@ -36,11 +41,17 @@ public partial class BananasPlayer : CharacterBody2D
         if (area.IsInGroup("banana"))
         {
             area.QueueFree();
-            SaveManager.Data.BananasData.Level1.GotBanana = true;
+            SaveManager.Data.BananasData.Levels[currentLevelIdx].GotBanana = true;
             SaveManager.Save();
         }
         else if (area.IsInGroup("door"))
-            GD.Print("Hit door");
+        {
+            GD.Print($"next level {currentLevelIdx + 1}");
+            SaveManager.Data.BananasData.Levels[currentLevelIdx].Finished = true;
+            SaveManager.Data.BananasData.CurrentLevel = currentLevelIdx + 1;
+            SaveManager.Save();
+            GetTree().ChangeSceneToFile(nextLevelPath);
+        }
     }
 
     private void OnHitboxBodyEntered(Node2D body)

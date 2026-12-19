@@ -72,6 +72,7 @@ position = Vector2(880, -304)
 
 [node name="BananasPlayer" parent="." unique_id=578887526 instance=ExtResource("5_cb2k6")]
 position = Vector2(64, -152)
+nextLevelPath = "uid://rx668ipty0t7"
 
 [node name="Door" parent="." unique_id=2112859373 instance=ExtResource("7_chpcv")]
 position = Vector2(784, -48)
