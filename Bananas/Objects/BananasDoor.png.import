@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://n0p15677ytrs"
-path="res://.godot/imported/Banana.png-ee6ea4eb9c2ab9bd1d9632ca2262be7d.ctex"
+uid="uid://x4fhci5gj7rs"
+path="res://.godot/imported/BananasDoor.png-3f69115159a821cfa86a29ac54b62dd0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Bananas/Tiles/Banana.png"
-dest_files=["res://.godot/imported/Banana.png-ee6ea4eb9c2ab9bd1d9632ca2262be7d.ctex"]
+source_file="res://Bananas/Objects/BananasDoor.png"
+dest_files=["res://.godot/imported/BananasDoor.png-3f69115159a821cfa86a29ac54b62dd0.ctex"]
 
 [params]
 

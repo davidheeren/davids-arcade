@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://d4dlsipulgwp1" path="res://EditorScripts/PyxelEditTilemapImporter.gd" id="1_08a5u"]
 [ext_resource type="TileSet" uid="uid://dabpbm4fnw4v6" path="res://Common/PlaceholderTileset.tres" id="2_8mpkg"]
 [ext_resource type="TileSet" uid="uid://b2otiux7wkuu7" path="res://Bananas/Tiles/BananasTileset.tres" id="3_8mpkg"]
-[ext_resource type="Texture2D" uid="uid://qyotcbiibqkn" path="res://Bananas/Tiles/BananasBox.png" id="4_gswtw"]
+[ext_resource type="Texture2D" uid="uid://qyotcbiibqkn" path="res://Bananas/Objects/BananasBox.png" id="4_gswtw"]
 [ext_resource type="PackedScene" uid="uid://b6806uc40g1b4" path="res://Bananas/Player/BananasPlayer.tscn" id="5_cb2k6"]
 [ext_resource type="PackedScene" uid="uid://cevryr7x4w0up" path="res://Bananas/Objects/Banana.tscn" id="5_cbcj7"]
 [ext_resource type="PackedScene" uid="uid://ds61o6dpvrycd" path="res://Bananas/Objects/BananasDoor.tscn" id="7_chpcv"]

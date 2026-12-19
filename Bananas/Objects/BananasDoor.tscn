@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ds61o6dpvrycd"]
 
-[ext_resource type="Texture2D" uid="uid://x4fhci5gj7rs" path="res://Bananas/Tiles/BananasDoor.png" id="1_yisyb"]
+[ext_resource type="Texture2D" uid="uid://x4fhci5gj7rs" path="res://Bananas/Objects/BananasDoor.png" id="1_yisyb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dfjj4"]
 size = Vector2(28, 32)
