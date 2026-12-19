@@ -42,6 +42,7 @@ tile_set = ExtResource("3_8mpkg")
 
 [node name="Box" type="RigidBody2D" parent="." unique_id=1270834421]
 position = Vector2(208, -208)
+gravity_scale = 0.5
 
 [node name="Sprite2D" type="Sprite2D" parent="Box" unique_id=1223189196]
 texture = ExtResource("4_gswtw")

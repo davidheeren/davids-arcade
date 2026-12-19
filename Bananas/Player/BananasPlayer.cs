@@ -1,16 +1,36 @@
 using Godot;
 using System;
-using System.IO;
 
 public partial class BananasPlayer : CharacterBody2D
 {
 	[Export] int speed = 100;
 	[Export] int jumpSpeed = 100;
+	[Export] int pushForce = 80;
 
 	[Export] AnimatedSprite2D sprite;
 
+	bool dead;
+
 	public override void _PhysicsProcess(double delta)
 	{
+		if (dead)
+			return;
+
+		// source: https://kidscancode.org/godot_recipes/4.x/physics/character_vs_rigid
+		for (int i = 0; i < GetSlideCollisionCount(); i++)
+        {
+			KinematicCollision2D c = GetSlideCollision(i);
+			// Push rigidbodies
+			if (c.GetCollider() is RigidBody2D r)
+				r.ApplyCentralImpulse(-c.GetNormal() * pushForce);
+			// Detect spikes (collision layer 2 = bit value 2)
+			if ((PhysicsServer2D.BodyGetCollisionLayer(c.GetColliderRid()) & 2) != 0)
+			{
+				Die();
+				return;
+			}
+		}
+
 		// Move
 		float dir = Input.GetAxis("move_left", "move_right");
 		if (dir != 0)
@@ -47,6 +67,17 @@ public partial class BananasPlayer : CharacterBody2D
 		else if (Velocity.X < 0)
 			sprite.FlipH = true;
 
+		if (Position.Y > 0)
+		{
+			Die();
+		}
+
 		MoveAndSlide();
+	}
+
+	private void Die()
+	{
+		dead = true;
+		sprite.Play("die");
 	}
 }
