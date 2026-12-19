@@ -5,7 +5,9 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_5dg17"]
 radius = 12.0
 
-[node name="Banana" type="Area2D" unique_id=429842845]
+[node name="Banana" type="Area2D" unique_id=429842845 groups=["banana"]]
+collision_layer = 2
+collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1165762283]
 shape = SubResource("CircleShape2D_5dg17")

@@ -7,14 +7,18 @@
 radius = 8.0
 height = 28.0
 
-[node name="BananasPlayer" type="CharacterBody2D" unique_id=578887526 node_paths=PackedStringArray("sprite")]
-collision_mask = 3
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5dg17"]
+radius = 8.0
+height = 28.0
+
+[node name="BananasPlayer" type="CharacterBody2D" unique_id=578887526 node_paths=PackedStringArray("sprite", "hitbox")]
 platform_on_leave = 2
 script = ExtResource("1_5dg17")
 speed = 150
 jumpSpeed = 275
 pushForce = 10
 sprite = NodePath("AnimatedSprite2D")
+hitbox = NodePath("Hitbox")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=842601445]
 position = Vector2(0, 2)
@@ -23,3 +27,12 @@ shape = SubResource("CapsuleShape2D_iaskr")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1035318862]
 sprite_frames = ExtResource("1_xma8c")
 animation = &"idle"
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1928384179]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1481572615]
+position = Vector2(0, 2)
+shape = SubResource("CapsuleShape2D_5dg17")
+debug_color = Color(0.7019608, 0, 0.26666668, 0.047058824)

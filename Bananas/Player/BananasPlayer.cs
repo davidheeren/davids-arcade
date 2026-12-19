@@ -8,8 +8,36 @@ public partial class BananasPlayer : CharacterBody2D
     [Export] int pushForce = 80;
 
     [Export] AnimatedSprite2D sprite;
+    [Export] Area2D hitbox;
 
     bool dead;
+
+    public override void _Ready()
+    {
+        hitbox.BodyEntered += OnHitboxBodyEntered;
+        hitbox.AreaEntered += OnHitboxAreaEntered;
+    }
+
+    private void OnHitboxAreaEntered(Area2D area)
+    {
+        if (dead)
+            return;
+        if (area.IsInGroup("banana"))
+        {
+            area.QueueFree();
+            SaveManager.Data.BananasData.Level1.GotBanana = true;
+            SaveManager.Save();
+        }
+        else if (area.IsInGroup("door"))
+            GD.Print("Hit door");
+    }
+
+    private void OnHitboxBodyEntered(Node2D body)
+    {
+        if (dead)
+            return;
+        Die();
+    }
 
     public override void _PhysicsProcess(double delta)
     {
@@ -23,12 +51,6 @@ public partial class BananasPlayer : CharacterBody2D
             // Push rigidbodies
             if (c.GetCollider() is RigidBody2D r)
                 r.ApplyCentralImpulse(-c.GetNormal() * pushForce);
-            // Detect spikes (collision layer 2 = bit value 2)
-            if ((PhysicsServer2D.BodyGetCollisionLayer(c.GetColliderRid()) & 2) != 0)
-            {
-                Die();
-                return;
-            }
         }
 
         // Move
