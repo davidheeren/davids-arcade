@@ -17,6 +17,7 @@ script = ExtResource("1_5dg17")
 speed = 150
 jumpSpeed = 275
 pushForce = 10
+coyoteTime = 0.2
 sprite = NodePath("AnimatedSprite2D")
 hitbox = NodePath("Hitbox")
 

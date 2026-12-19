@@ -6,16 +6,27 @@ public partial class BananasPlayer : CharacterBody2D
     [Export] int speed = 100;
     [Export] int jumpSpeed = 100;
     [Export] int pushForce = 80;
+    [Export] float coyoteTime = 0.1f;
+    [Export] float jumpBufferTime = 0.1f;
 
     [Export] AnimatedSprite2D sprite;
     [Export] Area2D hitbox;
 
     bool dead;
 
+    Timer jumpTimer;
+    Timer groundedTimer;
+
     public override void _Ready()
     {
         hitbox.BodyEntered += OnHitboxBodyEntered;
         hitbox.AreaEntered += OnHitboxAreaEntered;
+
+        // WaitTime must be > 0 or Godot keeps the 1s default
+        jumpTimer = new Timer { OneShot = true, WaitTime = jumpBufferTime };
+        AddChild(jumpTimer);
+        groundedTimer = new Timer { OneShot = true, WaitTime = coyoteTime };
+        AddChild(groundedTimer);
     }
 
     private void OnHitboxAreaEntered(Area2D area)
@@ -53,6 +64,11 @@ public partial class BananasPlayer : CharacterBody2D
                 r.ApplyCentralImpulse(-c.GetNormal() * pushForce);
         }
 
+        if (IsOnFloor())
+            groundedTimer.Start();
+        if (Input.IsActionJustPressed("action_1"))
+            jumpTimer.Start();
+
         // Move
         float dir = Input.GetAxis("move_left", "move_right");
         if (dir != 0)
@@ -80,9 +96,11 @@ public partial class BananasPlayer : CharacterBody2D
         }
 
         // Jump
-        if (Input.IsActionJustPressed("action_1") && IsOnFloor())
+        if (!jumpTimer.IsStopped() && !groundedTimer.IsStopped())
         {
             Velocity = new Vector2(Velocity.X, -jumpSpeed);
+            jumpTimer.Stop();
+            groundedTimer.Stop();
             this.sprite.Play("jump");
         }
 
