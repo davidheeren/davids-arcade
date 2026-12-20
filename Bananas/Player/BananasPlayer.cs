@@ -50,7 +50,7 @@ public partial class BananasPlayer : CharacterBody2D
             SaveManager.Data.BananasData.Levels[currentLevelIdx].Finished = true;
             SaveManager.Data.BananasData.CurrentLevel = currentLevelIdx + 1;
             SaveManager.Save();
-            GetTree().ChangeSceneToFile(nextLevelPath);
+            GetTree().CallDeferred(SceneTree.MethodName.ChangeSceneToFile, nextLevelPath);
         }
     }
 
