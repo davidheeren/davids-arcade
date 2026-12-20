@@ -39,6 +39,7 @@ func draw_tilemap_from_json(json):
 			# tm.set_cell(pos.x, pos.y, pos.tile)
 			var tile := int(pos.tile)  # JSON numbers come in as floats
 			var columns: int = tile_set.get_source(0).get_atlas_grid_size().x  # 10 for Placeholder.png
+			@warning_ignore("integer_division")
 			tm.set_cell(Vector2i(int(pos.x), int(pos.y)), 0, Vector2i(tile % columns, tile / columns))
 		maps.append(tm)
 	
