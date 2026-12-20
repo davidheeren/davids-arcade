@@ -46,7 +46,6 @@ public partial class BananasPlayer : CharacterBody2D
         }
         else if (area.IsInGroup("door"))
         {
-            GD.Print($"next level {currentLevelIdx + 1}");
             SaveManager.Data.BananasData.Levels[currentLevelIdx].Finished = true;
             SaveManager.Data.BananasData.CurrentLevel = currentLevelIdx + 1;
             SaveManager.Save();
