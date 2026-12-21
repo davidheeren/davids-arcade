@@ -84,7 +84,7 @@ texture_region_size = Vector2i(32, 32)
 texture = ExtResource("3_r1uxl")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
-0:0/0/physics_layer_1/polygon_0/points = PackedVector2Array(-16, -2, 16, -2, 16, 16, -16, 16)
+0:0/0/physics_layer_1/polygon_0/points = PackedVector2Array(-14, -2, 14, -2, 14, 16, -14, 16)
 
 [resource]
 tile_size = Vector2i(32, 32)
