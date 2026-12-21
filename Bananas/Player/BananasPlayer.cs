@@ -52,7 +52,7 @@ public partial class BananasPlayer : CharacterBody2D
             SaveManager.Data.BananasData.Levels[currentLevelIdx].Finished = true;
             SaveManager.Data.BananasData.CurrentLevel = currentLevelIdx + 1;
             SaveManager.Save();
-            Timer nextTimer = new Timer { OneShot = true, WaitTime = 1f };
+            Timer nextTimer = new Timer { OneShot = true, WaitTime = 0.5f };
             AddChild(nextTimer);
             nextTimer.Start();
             nextTimer.Timeout += () =>
