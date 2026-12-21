@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://ifyfw3hkul3g"]
+
+[ext_resource type="Texture2D" uid="uid://8lb3d4t7mcja" path="res://Bananas/Objects/BananasBars.png" id="1_iwkdi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4fna1"]
+size = Vector2(32, 32)
+
+[node name="BananasBars" type="StaticBody2D" unique_id=91632161]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1851655821]
+shape = SubResource("RectangleShape2D_4fna1")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=719251924]
+texture = ExtResource("1_iwkdi")

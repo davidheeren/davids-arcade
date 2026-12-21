@@ -17,17 +17,20 @@ public partial class BananasPlayer : CharacterBody2D
     [Export] AudioStreamPlayer jumpPlayer;
     [Export] AudioStreamPlayer springPlayer;
     [Export] AudioStreamPlayer bananaPlayer;
+    [Export] AudioStreamPlayer keyPlayer;
 
     // Per scene
     [Export] int currentLevelIdx;
     [Export(PropertyHint.File, "*.tscn")]
     string nextLevelPath;
     [Export] Node2D portalLocation;
+    [Export] StaticBody2D[] bars = new StaticBody2D[0];
 
     bool disabled;
 
     Timer jumpTimer;
     Timer groundedTimer;
+    int keyCount;
 
     public override void _Ready()
     {
@@ -51,6 +54,13 @@ public partial class BananasPlayer : CharacterBody2D
             area.QueueFree();
             SaveManager.Data.BananasData.Levels[currentLevelIdx].GotBanana = true;
             SaveManager.Save();
+        }
+        else if (area.IsInGroup("key"))
+        {
+            keyPlayer.Play();
+            area.QueueFree();
+            bars[keyCount].QueueFree();
+            keyCount++;
         }
         else if (area.IsInGroup("door"))
         {
