@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bstp4frbv6tuk"]
+
+[ext_resource type="Texture2D" uid="uid://b0ks4dkyghfrg" path="res://Bananas/Objects/BananasSpring.png" id="1_fehb6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d76it"]
+size = Vector2(28, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fehb6"]
+size = Vector2(32, 40)
+
+[node name="BananasSpring" type="StaticBody2D" unique_id=1143366327]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1130216813]
+texture = ExtResource("1_fehb6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2031038925]
+shape = SubResource("RectangleShape2D_d76it")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=432961348 groups=["spring"]]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=851428174]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_fehb6")

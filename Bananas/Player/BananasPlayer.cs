@@ -49,7 +49,13 @@ public partial class BananasPlayer : CharacterBody2D
             SaveManager.Data.BananasData.Levels[currentLevelIdx].Finished = true;
             SaveManager.Data.BananasData.CurrentLevel = currentLevelIdx + 1;
             SaveManager.Save();
-            GetTree().CallDeferred(SceneTree.MethodName.ChangeSceneToFile, nextLevelPath);
+            if (nextLevelPath != "")
+                GetTree().CallDeferred(SceneTree.MethodName.ChangeSceneToFile, nextLevelPath);
+        }
+        else if (area.IsInGroup("spring"))
+        {
+            if (Velocity.Y > 50)
+                Velocity = new Vector2(Velocity.X, -Velocity.Y - (jumpSpeed / 3));
         }
     }
 
