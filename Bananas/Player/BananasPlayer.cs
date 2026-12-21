@@ -27,6 +27,7 @@ public partial class BananasPlayer : CharacterBody2D
     [Export] StaticBody2D[] bars = new StaticBody2D[0];
 
     bool disabled;
+    bool gotBanana;
 
     Timer jumpTimer;
     Timer groundedTimer;
@@ -51,9 +52,8 @@ public partial class BananasPlayer : CharacterBody2D
         if (area.IsInGroup("banana"))
         {
             bananaPlayer.Play();
+            gotBanana = true;
             area.QueueFree();
-            SaveManager.Data.BananasData.Levels[currentLevelIdx].GotBanana = true;
-            SaveManager.Save();
         }
         else if (area.IsInGroup("key"))
         {
@@ -85,6 +85,7 @@ public partial class BananasPlayer : CharacterBody2D
             doorPlayer.Play();
             SaveManager.Data.BananasData.Levels[currentLevelIdx].Finished = true;
             SaveManager.Data.BananasData.CurrentLevel = currentLevelIdx + 1;
+            SaveManager.Data.BananasData.Levels[currentLevelIdx].GotBanana = gotBanana;
             SaveManager.Save();
             doorSprite.Play();
             doorSprite.AnimationFinished += () =>
