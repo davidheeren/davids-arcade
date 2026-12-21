@@ -100,5 +100,5 @@ text = "Sike"
 [node name="BananasPlayer" parent="." unique_id=578887526 node_paths=PackedStringArray("portalLocation") instance=ExtResource("8_xl38j")]
 position = Vector2(48, -80)
 currentLevelIdx = 1
-nextLevelPath = "uid://rx668ipty0t7"
+nextLevelPath = "uid://cx6lld3y8jjl1"
 portalLocation = NodePath("../PortalLocation")
