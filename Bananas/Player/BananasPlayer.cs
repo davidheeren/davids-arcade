@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using System.Linq;
 
 public partial class BananasPlayer : CharacterBody2D
 {
@@ -47,15 +48,16 @@ public partial class BananasPlayer : CharacterBody2D
         }
         else if (area.IsInGroup("door"))
         {
+            if (area.GetChildren().OfType<AnimatedSprite2D>().FirstOrDefault() is not AnimatedSprite2D doorSprite)
+                return;
             disabled = true;
             Velocity = Vector2.Zero;
+            sprite.Stop();
             SaveManager.Data.BananasData.Levels[currentLevelIdx].Finished = true;
             SaveManager.Data.BananasData.CurrentLevel = currentLevelIdx + 1;
             SaveManager.Save();
-            Timer nextTimer = new Timer { OneShot = true, WaitTime = 0.5f };
-            AddChild(nextTimer);
-            nextTimer.Start();
-            nextTimer.Timeout += () =>
+            doorSprite.Play();
+            doorSprite.AnimationFinished += () =>
             {
                 if (nextLevelPath != "")
                     GetTree().CallDeferred(SceneTree.MethodName.ChangeSceneToFile, nextLevelPath);

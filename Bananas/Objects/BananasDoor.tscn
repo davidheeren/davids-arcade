@@ -5,6 +5,63 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dfjj4"]
 size = Vector2(28, 32)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_sifgi"]
+atlas = ExtResource("1_yisyb")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pdaks"]
+atlas = ExtResource("1_yisyb")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wipr8"]
+atlas = ExtResource("1_yisyb")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c0xcl"]
+atlas = ExtResource("1_yisyb")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4kgtr"]
+atlas = ExtResource("1_yisyb")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5tpy7"]
+atlas = ExtResource("1_yisyb")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4jbc2"]
+atlas = ExtResource("1_yisyb")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7g4cm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sifgi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pdaks")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wipr8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c0xcl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4kgtr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5tpy7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4jbc2")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 12.0
+}]
+
 [node name="Door" type="Area2D" unique_id=2112859373 groups=["door"]]
 collision_layer = 2
 collision_mask = 2
@@ -12,5 +69,5 @@ collision_mask = 2
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2042801450]
 shape = SubResource("RectangleShape2D_dfjj4")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=711257568]
-texture = ExtResource("1_yisyb")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=656037507]
+sprite_frames = SubResource("SpriteFrames_7g4cm")

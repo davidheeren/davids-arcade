@@ -57,6 +57,9 @@ tile_map_data = PackedByteArray("AAAPAP3/AwABAAAAAAAVAP3/AwABAAAAAAA=")
 tile_set = ExtResource("5_ayox8")
 collision_enabled = false
 
+[node name="Door" parent="." unique_id=2112859373 instance=ExtResource("9_e24kq")]
+position = Vector2(784, -48)
+
 [node name="Box" type="RigidBody2D" parent="." unique_id=1270834421]
 position = Vector2(208, -204)
 gravity_scale = 0.5
@@ -73,6 +76,3 @@ position = Vector2(880, -304)
 [node name="BananasPlayer" parent="." unique_id=578887526 instance=ExtResource("8_7sigh")]
 position = Vector2(64, -144)
 nextLevelPath = "uid://wc6nxvpvqb0"
-
-[node name="Door" parent="." unique_id=2112859373 instance=ExtResource("9_e24kq")]
-position = Vector2(784, -48)
