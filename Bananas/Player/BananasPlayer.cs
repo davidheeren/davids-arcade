@@ -64,7 +64,12 @@ public partial class BananasPlayer : CharacterBody2D
         else if (area.IsInGroup("spring"))
         {
             if (Velocity.Y > 50)
-                Velocity = new Vector2(Velocity.X, -Velocity.Y - (jumpSpeed / 3));
+            {
+                if (Input.IsActionPressed("action_1"))
+                    Velocity = new Vector2(Velocity.X, -Velocity.Y - (jumpSpeed / 2));
+                else
+                    Velocity = new Vector2(Velocity.X, -Velocity.Y - (jumpSpeed / 4));
+            }
         }
         else if (area.IsInGroup("portal"))
         {
