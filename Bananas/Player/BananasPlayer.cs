@@ -12,6 +12,7 @@ public partial class BananasPlayer : CharacterBody2D
 
     [Export] AnimatedSprite2D sprite;
     [Export] Area2D hitbox;
+    [Export] AudioStreamPlayer2D impactPlayer;
 
     // Per scene
     [Export] int currentLevelIdx;
@@ -168,6 +169,7 @@ public partial class BananasPlayer : CharacterBody2D
         Velocity = Vector2.Zero;
         disabled = true;
         sprite.Play("die");
+        impactPlayer.Play();
         sprite.AnimationFinished += () =>
         {
             GetTree().ReloadCurrentScene();
