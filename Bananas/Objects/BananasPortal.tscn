@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://djr3y5brca1te"]
+
+[ext_resource type="Texture2D" uid="uid://di5vb32ybh26v" path="res://Bananas/Objects/BananasPortal.png" id="1_gx7uh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oo6pf"]
+size = Vector2(32, 32)
+
+[node name="BananasPortal" type="Area2D" unique_id=719287172 groups=["portal"]]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2053504896]
+shape = SubResource("RectangleShape2D_oo6pf")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=126307036]
+texture = ExtResource("1_gx7uh")

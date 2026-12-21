@@ -16,6 +16,7 @@ public partial class BananasPlayer : CharacterBody2D
     [Export] int currentLevelIdx;
     [Export(PropertyHint.File, "*.tscn")]
     string nextLevelPath;
+    [Export] Node2D portalLocation;
 
     bool dead;
 
@@ -56,6 +57,11 @@ public partial class BananasPlayer : CharacterBody2D
         {
             if (Velocity.Y > 50)
                 Velocity = new Vector2(Velocity.X, -Velocity.Y - (jumpSpeed / 3));
+        }
+        else if (area.IsInGroup("portal"))
+        {
+            Velocity = Vector2.Zero;
+            GlobalPosition = portalLocation.GlobalPosition;
         }
     }
 

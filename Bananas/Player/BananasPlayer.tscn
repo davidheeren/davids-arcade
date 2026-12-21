@@ -11,7 +11,7 @@ height = 28.0
 radius = 8.0
 height = 28.0
 
-[node name="BananasPlayer" type="CharacterBody2D" unique_id=578887526 node_paths=PackedStringArray("sprite", "hitbox")]
+[node name="BananasPlayer" type="CharacterBody2D" unique_id=578887526 node_paths=PackedStringArray("sprite", "hitbox") groups=["player"]]
 platform_on_leave = 2
 script = ExtResource("1_5dg17")
 speed = 150
