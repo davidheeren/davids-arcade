@@ -4,6 +4,7 @@
 [ext_resource type="SpriteFrames" uid="uid://dxrwf8015lnkn" path="res://Bananas/Player/BananasCharacterFrames.tres" id="1_xma8c"]
 [ext_resource type="AudioStream" uid="uid://c7wmorjaiwrvy" path="res://Bananas/Sound/BananasImpact.wav" id="3_l33nc"]
 [ext_resource type="AudioStream" uid="uid://bu1t744c0urc" path="res://Bananas/Sound/BananasDoor.wav" id="4_vofv7"]
+[ext_resource type="AudioStream" uid="uid://b081oe5l5pltr" path="res://Bananas/Sound/RetroGameArcade.ogg" id="5_6l472"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_iaskr"]
 radius = 8.0
@@ -51,3 +52,8 @@ bus = &"SFX"
 [node name="DoorPlayer" type="AudioStreamPlayer2D" parent="SoundEffects" unique_id=667433047]
 stream = ExtResource("4_vofv7")
 bus = &"SFX"
+
+[node name="MusicTemp" type="AudioStreamPlayer2D" parent="." unique_id=1840993997]
+stream = ExtResource("5_6l472")
+autoplay = true
+bus = &"Music"
