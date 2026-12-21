@@ -8,5 +8,7 @@
 ## SFX
 - impact: https://pixabay.com/sound-effects/film-special-effects-punch-06-635893
 - door: https://pixabay.com/sound-effects/film-special-effects-punch-06-635893
+- spring: https://pixabay.com/sound-effects/film-special-effects-cartoon-jump-463196
+- jump: https://pixabay.com/sound-effects/film-special-effects-swing-whoosh-110410
 ## Music
 - RetroGameArcade: https://pixabay.com/music/video-games-retro-game-arcade-236133

@@ -14,6 +14,8 @@ public partial class BananasPlayer : CharacterBody2D
     [Export] Area2D hitbox;
     [Export] AudioStreamPlayer2D impactPlayer;
     [Export] AudioStreamPlayer2D doorPlayer;
+    [Export] AudioStreamPlayer2D jumpPlayer;
+    [Export] AudioStreamPlayer2D springPlayer;
 
     // Per scene
     [Export] int currentLevelIdx;
@@ -74,6 +76,7 @@ public partial class BananasPlayer : CharacterBody2D
                     Velocity = new Vector2(Velocity.X, -Velocity.Y - (jumpSpeed / 2));
                 else
                     Velocity = new Vector2(Velocity.X, -Velocity.Y - (jumpSpeed / 4));
+                springPlayer.Play();
             }
         }
         else if (area.IsInGroup("portal"))
@@ -141,6 +144,7 @@ public partial class BananasPlayer : CharacterBody2D
             Velocity = new Vector2(Velocity.X, -jumpSpeed);
             jumpTimer.Stop();
             groundedTimer.Stop();
+            jumpPlayer.Play();
             this.sprite.Play("jump");
         }
 
