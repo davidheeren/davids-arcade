@@ -17,9 +17,9 @@ height = 28.0
 radius = 8.0
 height = 28.0
 
-[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_bu1tq"]
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_y57ig"]
 random_pitch = 1.1892071
-random_volume_offset_db = 5.0
+random_volume_offset_db = 2.0
 streams_count = 1
 stream_0/stream = ExtResource("5_bu1tq")
 
@@ -57,28 +57,28 @@ debug_color = Color(0.7019608, 0, 0.26666668, 0.047058824)
 
 [node name="SoundEffects" type="Node" parent="." unique_id=2022607033]
 
-[node name="ImpactPlayer" type="AudioStreamPlayer2D" parent="SoundEffects" unique_id=784047083]
-stream = ExtResource("3_l33nc")
-bus = &"SFX"
-
-[node name="DoorPlayer" type="AudioStreamPlayer2D" parent="SoundEffects" unique_id=667433047]
+[node name="DoorPlayer" type="AudioStreamPlayer" parent="SoundEffects" unique_id=467626034]
 stream = ExtResource("4_vofv7")
 bus = &"SFX"
 
-[node name="JumpPlayer" type="AudioStreamPlayer2D" parent="SoundEffects" unique_id=745496454]
-stream = SubResource("AudioStreamRandomizer_bu1tq")
-volume_db = 12.0
+[node name="ImpactPlayer" type="AudioStreamPlayer" parent="SoundEffects" unique_id=2134259712]
+stream = ExtResource("3_l33nc")
 bus = &"SFX"
 
-[node name="SpringPlayer" type="AudioStreamPlayer2D" parent="SoundEffects" unique_id=279898334]
+[node name="JumpPlayer" type="AudioStreamPlayer" parent="SoundEffects" unique_id=383688152]
+stream = SubResource("AudioStreamRandomizer_y57ig")
+volume_db = 10.0
+bus = &"SFX"
+
+[node name="SpringPlayer" type="AudioStreamPlayer" parent="SoundEffects" unique_id=1096824979]
 stream = ExtResource("6_y57ig")
 bus = &"SFX"
 
-[node name="BananaPlayer" type="AudioStreamPlayer2D" parent="SoundEffects" unique_id=393167073]
+[node name="BananaPlayer" type="AudioStreamPlayer" parent="SoundEffects" unique_id=1320700670]
 stream = ExtResource("7_y57ig")
 bus = &"SFX"
 
-[node name="MusicTemp" type="AudioStreamPlayer2D" parent="." unique_id=1840993997]
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=314854433]
 stream = ExtResource("5_6l472")
 volume_db = -5.0
 autoplay = true

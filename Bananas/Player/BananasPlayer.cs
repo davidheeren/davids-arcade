@@ -12,11 +12,11 @@ public partial class BananasPlayer : CharacterBody2D
 
     [Export] AnimatedSprite2D sprite;
     [Export] Area2D hitbox;
-    [Export] AudioStreamPlayer2D impactPlayer;
-    [Export] AudioStreamPlayer2D doorPlayer;
-    [Export] AudioStreamPlayer2D jumpPlayer;
-    [Export] AudioStreamPlayer2D springPlayer;
-    [Export] AudioStreamPlayer2D bananaPlayer;
+    [Export] AudioStreamPlayer impactPlayer;
+    [Export] AudioStreamPlayer doorPlayer;
+    [Export] AudioStreamPlayer jumpPlayer;
+    [Export] AudioStreamPlayer springPlayer;
+    [Export] AudioStreamPlayer bananaPlayer;
 
     // Per scene
     [Export] int currentLevelIdx;
