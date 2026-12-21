@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cickqyyo8t3wj" path="res://Bananas/Player/BananasPlayer.cs" id="1_5dg17"]
 [ext_resource type="SpriteFrames" uid="uid://dxrwf8015lnkn" path="res://Bananas/Player/BananasCharacterFrames.tres" id="1_xma8c"]
 [ext_resource type="AudioStream" uid="uid://c7wmorjaiwrvy" path="res://Bananas/Sound/BananasImpact.wav" id="3_l33nc"]
+[ext_resource type="AudioStream" uid="uid://bu1t744c0urc" path="res://Bananas/Sound/BananasDoor.wav" id="4_vofv7"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_iaskr"]
 radius = 8.0
@@ -12,7 +13,7 @@ height = 28.0
 radius = 8.0
 height = 28.0
 
-[node name="BananasPlayer" type="CharacterBody2D" unique_id=578887526 node_paths=PackedStringArray("sprite", "hitbox", "impactPlayer") groups=["player"]]
+[node name="BananasPlayer" type="CharacterBody2D" unique_id=578887526 node_paths=PackedStringArray("sprite", "hitbox", "impactPlayer", "doorPlayer") groups=["player"]]
 platform_on_leave = 2
 script = ExtResource("1_5dg17")
 speed = 150
@@ -22,6 +23,7 @@ coyoteTime = 0.2
 sprite = NodePath("AnimatedSprite2D")
 hitbox = NodePath("Hitbox")
 impactPlayer = NodePath("SoundEffects/ImpactPlayer")
+doorPlayer = NodePath("SoundEffects/DoorPlayer")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=842601445]
 position = Vector2(0, 2)
@@ -44,4 +46,8 @@ debug_color = Color(0.7019608, 0, 0.26666668, 0.047058824)
 
 [node name="ImpactPlayer" type="AudioStreamPlayer2D" parent="SoundEffects" unique_id=784047083]
 stream = ExtResource("3_l33nc")
+bus = &"SFX"
+
+[node name="DoorPlayer" type="AudioStreamPlayer2D" parent="SoundEffects" unique_id=667433047]
+stream = ExtResource("4_vofv7")
 bus = &"SFX"

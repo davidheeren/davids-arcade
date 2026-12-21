@@ -13,6 +13,7 @@ public partial class BananasPlayer : CharacterBody2D
     [Export] AnimatedSprite2D sprite;
     [Export] Area2D hitbox;
     [Export] AudioStreamPlayer2D impactPlayer;
+    [Export] AudioStreamPlayer2D doorPlayer;
 
     // Per scene
     [Export] int currentLevelIdx;
@@ -54,6 +55,7 @@ public partial class BananasPlayer : CharacterBody2D
             disabled = true;
             Velocity = Vector2.Zero;
             sprite.Stop();
+            doorPlayer.Play();
             SaveManager.Data.BananasData.Levels[currentLevelIdx].Finished = true;
             SaveManager.Data.BananasData.CurrentLevel = currentLevelIdx + 1;
             SaveManager.Save();
