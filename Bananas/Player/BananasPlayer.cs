@@ -16,6 +16,7 @@ public partial class BananasPlayer : CharacterBody2D
     [Export] AudioStreamPlayer2D doorPlayer;
     [Export] AudioStreamPlayer2D jumpPlayer;
     [Export] AudioStreamPlayer2D springPlayer;
+    [Export] AudioStreamPlayer2D bananaPlayer;
 
     // Per scene
     [Export] int currentLevelIdx;
@@ -46,6 +47,7 @@ public partial class BananasPlayer : CharacterBody2D
             return;
         if (area.IsInGroup("banana"))
         {
+            bananaPlayer.Play();
             area.QueueFree();
             SaveManager.Data.BananasData.Levels[currentLevelIdx].GotBanana = true;
             SaveManager.Save();
