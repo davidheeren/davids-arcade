@@ -59,7 +59,20 @@ public partial class BananasPlayer : CharacterBody2D
         {
             keyPlayer.Play();
             area.QueueFree();
-            bars[keyCount].QueueFree();
+            if (keyCount < bars.Length)
+            {
+                StaticBody2D bar = bars[keyCount];
+                Vector2 startPos = bar.Position;
+                Tween tween = bar.CreateTween();
+                for (int i = 0; i < 6; i++)
+                {
+                    tween.TweenProperty(bar, "modulate", new Color(2, 2, 1), 0.1);
+                    tween.Parallel().TweenProperty(bar, "position", startPos + new Vector2(0, 2), 0.1);
+                    tween.TweenProperty(bar, "modulate", Colors.White, 0.1);
+                    tween.Parallel().TweenProperty(bar, "position", startPos - new Vector2(0, 2), 0.1);
+                }
+                tween.TweenCallback(Callable.From(bar.QueueFree));
+            }
             keyCount++;
         }
         else if (area.IsInGroup("door"))
