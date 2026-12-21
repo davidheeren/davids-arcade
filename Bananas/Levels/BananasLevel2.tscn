@@ -68,7 +68,7 @@ texture = ExtResource("12_oo6pf")
 [node name="BananasPlayer" parent="." unique_id=578887526 node_paths=PackedStringArray("portalLocation") instance=ExtResource("8_xl38j")]
 position = Vector2(48, -80)
 currentLevelIdx = 1
-nextLevelPath = "uid://wc6nxvpvqb0"
+nextLevelPath = "uid://rx668ipty0t7"
 portalLocation = NodePath("../PortalLocation")
 
 [node name="BananasSpring1" parent="." unique_id=1143366327 instance=ExtResource("9_l8h6n")]
