@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://ds61o6dpvrycd" path="res://Bananas/Objects/BananasDoor.tscn" id="9_ewm50"]
 [ext_resource type="PackedScene" uid="uid://bstp4frbv6tuk" path="res://Bananas/Objects/BananasSpring.tscn" id="9_l8h6n"]
 [ext_resource type="PackedScene" uid="uid://djr3y5brca1te" path="res://Bananas/Objects/BananasPortal.tscn" id="11_dx0j1"]
+[ext_resource type="FontFile" uid="uid://cxkla1qmrussk" path="res://Common/m5x7.ttf" id="12_eta4t"]
 [ext_resource type="Texture2D" uid="uid://di5vb32ybh26v" path="res://Bananas/Objects/BananasPortal.png" id="12_oo6pf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l8h6n"]
@@ -76,16 +77,28 @@ position = Vector2(336, -48)
 [node name="BananasSpring2" parent="." unique_id=1519432616 instance=ExtResource("9_l8h6n")]
 position = Vector2(304, -208)
 
-[node name="TeleportingDoor" type="Area2D" parent="." unique_id=1441152934 node_paths=PackedStringArray("teleportLocation", "Door")]
+[node name="TeleportingDoor" type="Area2D" parent="." unique_id=1441152934 node_paths=PackedStringArray("teleportLocation", "door", "sikeLabel")]
 position = Vector2(592, -48)
 script = ExtResource("9_d76it")
 teleportLocation = NodePath("Location")
-Door = NodePath("Door")
+door = NodePath("Door")
+sikeLabel = NodePath("SikeLabel")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TeleportingDoor" unique_id=502685599]
 shape = SubResource("RectangleShape2D_l8h6n")
 
 [node name="Location" type="Node2D" parent="TeleportingDoor" unique_id=991171302]
 position = Vector2(-544, 0)
+
+[node name="SikeLabel" type="Label" parent="TeleportingDoor" unique_id=1509633818]
+visible = false
+self_modulate = Color(0, 0, 0, 1)
+offset_left = -72.0
+offset_top = -224.0
+offset_right = 55.0
+offset_bottom = -136.0
+theme_override_fonts/font = ExtResource("12_eta4t")
+theme_override_font_sizes/font_size = 96
+text = "Sike"
 
 [node name="Door" parent="TeleportingDoor" unique_id=2112859373 instance=ExtResource("9_ewm50")]
