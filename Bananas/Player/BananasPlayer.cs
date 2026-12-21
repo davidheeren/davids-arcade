@@ -18,7 +18,7 @@ public partial class BananasPlayer : CharacterBody2D
     string nextLevelPath;
     [Export] Node2D portalLocation;
 
-    bool dead;
+    bool disabled;
 
     Timer jumpTimer;
     Timer groundedTimer;
@@ -37,7 +37,7 @@ public partial class BananasPlayer : CharacterBody2D
 
     private void OnHitboxAreaEntered(Area2D area)
     {
-        if (dead)
+        if (disabled)
             return;
         if (area.IsInGroup("banana"))
         {
@@ -47,11 +47,19 @@ public partial class BananasPlayer : CharacterBody2D
         }
         else if (area.IsInGroup("door"))
         {
+            disabled = true;
+            Velocity = Vector2.Zero;
             SaveManager.Data.BananasData.Levels[currentLevelIdx].Finished = true;
             SaveManager.Data.BananasData.CurrentLevel = currentLevelIdx + 1;
             SaveManager.Save();
-            if (nextLevelPath != "")
-                GetTree().CallDeferred(SceneTree.MethodName.ChangeSceneToFile, nextLevelPath);
+            Timer nextTimer = new Timer { OneShot = true, WaitTime = 1f };
+            AddChild(nextTimer);
+            nextTimer.Start();
+            nextTimer.Timeout += () =>
+            {
+                if (nextLevelPath != "")
+                    GetTree().CallDeferred(SceneTree.MethodName.ChangeSceneToFile, nextLevelPath);
+            };
         }
         else if (area.IsInGroup("spring"))
         {
@@ -67,14 +75,14 @@ public partial class BananasPlayer : CharacterBody2D
 
     private void OnHitboxBodyEntered(Node2D body)
     {
-        if (dead)
+        if (disabled)
             return;
         Die();
     }
 
     public override void _PhysicsProcess(double delta)
     {
-        if (dead)
+        if (disabled)
             return;
 
         // source: https://kidscancode.org/godot_recipes/4.x/physics/character_vs_rigid
@@ -150,7 +158,8 @@ public partial class BananasPlayer : CharacterBody2D
 
     private void Die()
     {
-        dead = true;
+        Velocity = Vector2.Zero;
+        disabled = true;
         sprite.Play("die");
         sprite.AnimationFinished += () =>
         {
