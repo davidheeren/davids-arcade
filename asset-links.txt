@@ -1,0 +1,6 @@
+# Bananas
+- flowlab: https://flowlab.io/game/play/1349030
+- player: https://aimmaga.itch.io/darksamurai
+- tiles: https://assetmontag.itch.io/sky-platform-tileset
+- door + spikes: https://osadam.itch.io/pixelart-dungeon-tileset-from-osadam
+- background: https://cubeasset.itch.io/fantasy-field-platformer
