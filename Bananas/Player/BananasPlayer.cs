@@ -37,6 +37,7 @@ public partial class BananasPlayer : CharacterBody2D
 
     Timer jumpTimer;
     Timer groundedTimer;
+    bool flashing;
 
     int keyCount;
     int bananaCount;
@@ -143,6 +144,14 @@ public partial class BananasPlayer : CharacterBody2D
         {
             ulong dif = Time.GetTicksMsec() - startTime;
             timeLimitLabel.Text = Mathf.Max((timeLimit - dif / 1000), 0).ToString();
+            float remaining = timeLimit - dif / 1000f;
+            if (remaining <= 5 && !flashing)
+            {
+                flashing = true;
+                Tween tween = backgroundGradient.CreateTween().SetLoops();
+                tween.TweenProperty(backgroundGradient, "self_modulate", new Color(1, 0.55f, 0.55f), 0.35);
+                tween.TweenProperty(backgroundGradient, "self_modulate", Colors.White, 0.35);
+            }
             if (dif > timeLimit * 1000)
             {
                 Die();
