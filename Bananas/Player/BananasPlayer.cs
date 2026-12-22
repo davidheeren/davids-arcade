@@ -126,6 +126,10 @@ public partial class BananasPlayer : CharacterBody2D
             Velocity = Vector2.Zero;
             GlobalPosition = portalLocation.GlobalPosition;
         }
+        else if (area.IsInGroup("hurt"))
+        {
+            Die();
+        }
     }
 
     private void OnHitboxBodyEntered(Node2D body)

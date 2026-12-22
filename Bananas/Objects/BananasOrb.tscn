@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://bespynlgm5scb"]
+
+[ext_resource type="Texture2D" uid="uid://bffxe0fgr0hbh" path="res://Bananas/Objects/BananasOrb.png" id="1_qct2n"]
+[ext_resource type="Script" uid="uid://b8hgnb6uvtm6c" path="res://Bananas/Objects/BananasOrb.cs" id="1_sxs3a"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_owrd5"]
+radius = 11.0
+
+[node name="BananasOrb" type="Area2D" unique_id=2074634403 node_paths=PackedStringArray("rayUp", "rayDown") groups=["hurt"]]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_sxs3a")
+rayUp = NodePath("RaycastUp")
+rayDown = NodePath("RaycastDown")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=500473694]
+texture = ExtResource("1_qct2n")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1631319352]
+shape = SubResource("CircleShape2D_owrd5")
+
+[node name="RaycastUp" type="RayCast2D" parent="." unique_id=1669850663]
+target_position = Vector2(0, -16)
+
+[node name="RaycastDown" type="RayCast2D" parent="." unique_id=2003688153]
+target_position = Vector2(0, 16)

@@ -65,7 +65,7 @@ position = Vector2(336, -368)
 [node name="BananasPlayer" parent="." unique_id=578887526 node_paths=PackedStringArray("timeLimitLabel", "backgroundGradient") instance=ExtResource("9_ek1sl")]
 position = Vector2(368, -48)
 currentLevelIdx = 3
-nextLevelPath = "uid://rx668ipty0t7"
+nextLevelPath = "uid://bbhk3elyt6ayq"
 timeLimit = 15.0
 timeLimitLabel = NodePath("../Label")
 backgroundGradient = NodePath("../Camera2D/Gradient")
