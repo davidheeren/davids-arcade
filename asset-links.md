@@ -12,5 +12,6 @@
 - jump: https://pixabay.com/sound-effects/film-special-effects-swing-whoosh-110410
 - banana: https://pixabay.com/sound-effects/film-special-effects-collect-points-190037
 - key: https://frakassets.itch.io/free-rotating-key
+- teleport: https://pixabay.com/sound-effects/film-special-effects-teleport-90137
 ## Music
 - RetroGameArcade: https://pixabay.com/music/video-games-retro-game-arcade-236133
