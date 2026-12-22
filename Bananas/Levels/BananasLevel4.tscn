@@ -1,0 +1,80 @@
+[gd_scene format=4 uid="uid://13ci8ciivxx5"]
+
+[ext_resource type="Texture2D" uid="uid://e2qym1f0w5em" path="res://Bananas/Backkground/FantasyField-BgLayer1.png" id="1_5i1ny"]
+[ext_resource type="PackedScene" uid="uid://dqrdsy6kig5ny" path="res://Bananas/Backkground/BananasBackground.tscn" id="2_6kidv"]
+[ext_resource type="Script" uid="uid://d4dlsipulgwp1" path="res://EditorScripts/PyxelEditTilemapImporter.gd" id="3_wo6qc"]
+[ext_resource type="TileSet" uid="uid://dabpbm4fnw4v6" path="res://Common/PlaceholderTileset.tres" id="4_gel0i"]
+[ext_resource type="TileSet" uid="uid://b2otiux7wkuu7" path="res://Bananas/Tiles/BananasTileset.tres" id="5_galu6"]
+[ext_resource type="FontFile" uid="uid://cxkla1qmrussk" path="res://Common/m5x7.ttf" id="8_0i733"]
+[ext_resource type="PackedScene" uid="uid://cevryr7x4w0up" path="res://Bananas/Objects/Banana.tscn" id="8_jidwm"]
+[ext_resource type="PackedScene" uid="uid://b6806uc40g1b4" path="res://Bananas/Player/BananasPlayer.tscn" id="9_ek1sl"]
+
+[node name="BananaLevel1" type="Node2D" unique_id=988144185]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=62638992]
+position = Vector2(480, -270)
+
+[node name="Gradient" type="Sprite2D" parent="Camera2D" unique_id=116571834]
+z_index = -10
+scale = Vector2(1.5000001, 2.125)
+texture = ExtResource("1_5i1ny")
+
+[node name="Background" parent="." unique_id=1616600947 instance=ExtResource("2_6kidv")]
+
+[node name="PyxelEditTilemapImporter" type="Node2D" parent="." unique_id=629951711]
+script = ExtResource("3_wo6qc")
+tilemap_json_path = "res://Bananas/FlowlabData/Level4.pyxel.json"
+tile_set = ExtResource("4_gel0i")
+metadata/_custom_type_script = "uid://d4dlsipulgwp1"
+
+[node name="PyxelEditTilemaps" type="Node2D" parent="PyxelEditTilemapImporter" unique_id=1233305949]
+visible = false
+position = Vector2(0, -480)
+
+[node name="Layer1" type="TileMapLayer" parent="PyxelEditTilemapImporter/PyxelEditTilemaps" unique_id=324603822]
+tile_map_data = PackedByteArray("AAAAAAAAAAABAAIAAAA=")
+tile_set = ExtResource("4_gel0i")
+
+[node name="Layer2" type="TileMapLayer" parent="PyxelEditTilemapImporter/PyxelEditTilemaps" unique_id=1784516315]
+tile_map_data = PackedByteArray("AAAGAA4AAAAAAAAAAAAHAA4AAAAAAAAAAAAIAA4AAAAAAAAAAAAJAA4AAAAAAAAAAAAKAA4AAAAAAAAAAAANAA4AAAAAAAAAAAAOAA4AAAAAAAAAAAAPAA4AAAAAAAAAAAAQAA4AAAAAAAAAAAALAA0AAAAHAAEAAAAPAA0AAAAIAAEAAAAHAAwAAAAIAAEAAAAKAAMAAAAIAAEAAAATAAoAAAAIAAEAAAAIAAcAAAAIAAEAAAAGAA0AAAAFAAAAAAAQAAsAAAAFAAAAAAAOAAgAAAAFAAAAAAALAAcAAAAFAAAAAAAKAAoAAAAFAAAAAAAMAAQAAAAFAAAAAAAGAAwAAAABAAAAAAAHAAsAAAABAAAAAAAJAAsAAAABAAAAAAAKAAsAAAABAAAAAAALAAsAAAABAAAAAAANAAwAAAABAAAAAAAOAA0AAAABAAAAAAAQAA0AAAABAAAAAAARAAwAAAABAAAAAAASAAsAAAABAAAAAAATAAsAAAABAAAAAAAUAAoAAAABAAAAAAATAAkAAAABAAAAAAARAAoAAAABAAAAAAAQAAkAAAABAAAAAAAPAAgAAAABAAAAAAARAAcAAAABAAAAAAASAAgAAAABAAAAAAASAAYAAAABAAAAAAAOAAIAAAABAAAAAAAMAAIAAAABAAAAAAANAAQAAAABAAAAAAAOAAUAAAABAAAAAAAPAAUAAAABAAAAAAARAAQAAAABAAAAAAARAAMAAAABAAAAAAASAAUAAAABAAAAAAAQAAIAAAABAAAAAAAPAAMAAAABAAAAAAALAAIAAAABAAAAAAAKAAIAAAABAAAAAAALAAQAAAABAAAAAAAKAAQAAAABAAAAAAAMAAUAAAABAAAAAAAJAAMAAAABAAAAAAAIAAQAAAABAAAAAAAHAAUAAAABAAAAAAAHAAYAAAABAAAAAAAHAAcAAAABAAAAAAAIAAgAAAABAAAAAAAKAAcAAAABAAAAAAAMAAcAAAABAAAAAAANAAgAAAABAAAAAAAJAAkAAAABAAAAAAAIAAoAAAABAAAAAAAHAAkAAAABAAAAAAANAAEAAAABAAAAAAALAA4AAAAAAAAAAAAMAA4AAAAAAAAAAAA=")
+tile_set = ExtResource("4_gel0i")
+
+[node name="GroundLayer" type="TileMapLayer" parent="." unique_id=1992028926]
+tile_map_data = PackedByteArray("AAAGAP//AwAEAAAAAAAHAP//AwABAAAAAAAIAP//AwABAAAAAAAJAP//AwABAAAAAAAKAP//AwABAAAAAAALAP//AwABAAAAAAAMAP//AwABAAAAAAANAP//AwABAAAAAAAOAP//AwAEAAAAAAAPAP//AwAEAAAAAAAQAP//AwAEAAAAAAAGAP3/AwABAAAAAAAHAPz/AwAEAAAAAAAIAPv/AwAEAAAAAAAHAPr/AwAEAAAAAAAJAPr/AwABAAAAAAAIAPn/AwABAAAAAAAHAPb/AwABAAAAAAAIAPX/AwABAAAAAAAJAPT/AwABAAAAAAAKAPP/AwABAAAAAAANAPL/AwABAAAAAAALAPP/AwABAAAAAAAOAPP/AwABAAAAAAAPAPT/AwAEAAAAAAAQAPP/AwABAAAAAAARAPT/AwABAAAAAAASAPb/AwABAAAAAAARAPj/AwABAAAAAAASAPn/AwAEAAAAAAATAPr/AwABAAAAAAASAPz/AwABAAAAAAATAPz/AwABAAAAAAARAPv/AwABAAAAAAAQAPr/AwABAAAAAAAPAPn/AwABAAAAAAANAPn/AwABAAAAAAAMAPj/AwABAAAAAAAKAPj/AwABAAAAAAAKAPX/AwABAAAAAAALAPX/AwABAAAAAAAMAPb/AwABAAAAAAANAPX/AwABAAAAAAAOAPb/AwABAAAAAAAPAPb/AwABAAAAAAAJAPz/AwABAAAAAAAKAPz/AwABAAAAAAALAPz/AwABAAAAAAANAP3/AwABAAAAAAAOAP7/AwABAAAAAAAQAP7/AwABAAAAAAARAP3/AwAEAAAAAAASAPf/AwAEAAAAAAARAPX/AwAEAAAAAAAHAPf/AwAEAAAAAAAHAPj/AwAEAAAAAAAHAPn/AwAEAAAAAAAHAPv/AwAEAAAAAAAIAPr/AwAEAAAAAAAJAPv/AwAEAAAAAAASAPj/AwAEAAAAAAAPAPP/AwABAAAAAAANAPP/AwAEAAAAAAAJAPX/AwAEAAAAAAARAP7/AwAEAAAAAAASAP3/AwAEAAAAAAARAPz/AwAEAAAAAAAUAPv/AwABAAAAAAAMAPL/AwABAAAAAAA=")
+tile_set = ExtResource("5_galu6")
+
+[node name="SpikeLayer" type="TileMapLayer" parent="." unique_id=1455420482]
+tile_map_data = PackedByteArray("AAAKAPv/BAAAAAAAAAAGAP7/BAAAAAAAAAAQAPz/BAAAAAAAAGALAPj/BAAAAAAAAAAOAPn/BAAAAAAAAAAMAPX/BAAAAAAAAAAQAP3/BAAAAAAAAGAQAPv/BAAAAAAAAGAIAPb/BAAAAAAAADAQAPT/BAAAAAAAADA=")
+tile_set = ExtResource("5_galu6")
+
+[node name="Banana1" parent="." unique_id=429842845 instance=ExtResource("8_jidwm")]
+position = Vector2(240, -80)
+
+[node name="Banana2" parent="." unique_id=25867233 instance=ExtResource("8_jidwm")]
+position = Vector2(496, -48)
+
+[node name="Banana3" parent="." unique_id=1770010212 instance=ExtResource("8_jidwm")]
+position = Vector2(624, -144)
+
+[node name="Banana4" parent="." unique_id=842866033 instance=ExtResource("8_jidwm")]
+position = Vector2(272, -240)
+
+[node name="Banana5" parent="." unique_id=552351786 instance=ExtResource("8_jidwm")]
+position = Vector2(336, -368)
+
+[node name="BananasPlayer" parent="." unique_id=578887526 node_paths=PackedStringArray("timeLimitLabel", "backgroundGradient") instance=ExtResource("9_ek1sl")]
+position = Vector2(368, -48)
+currentLevelIdx = 3
+nextLevelPath = "uid://rx668ipty0t7"
+timeLimit = 15.0
+timeLimitLabel = NodePath("../Label")
+backgroundGradient = NodePath("../Camera2D/Gradient")
+
+[node name="Label" type="Label" parent="." unique_id=1941613688]
+offset_left = 8.0
+offset_top = -552.0
+offset_right = 80.0
+offset_bottom = -476.0
+theme_override_fonts/font = ExtResource("8_0i733")
+theme_override_font_sizes/font_size = 96
+text = "99"

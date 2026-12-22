@@ -23,15 +23,24 @@ public partial class BananasPlayer : CharacterBody2D
     [Export] int currentLevelIdx;
     [Export(PropertyHint.File, "*.tscn")]
     string nextLevelPath;
+    // Level 1+2 dependencies
     [Export] Node2D portalLocation;
+    // Level 3 dependencies
     [Export] StaticBody2D[] bars = new StaticBody2D[0];
+    // Level 4 dependencies
+    [Export] float timeLimit;
+    [Export] Label timeLimitLabel;
+    [Export] Sprite2D backgroundGradient;
 
     bool disabled;
     bool gotBanana;
 
     Timer jumpTimer;
     Timer groundedTimer;
+
     int keyCount;
+    int bananaCount;
+    ulong startTime;
 
     public override void _Ready()
     {
@@ -43,6 +52,8 @@ public partial class BananasPlayer : CharacterBody2D
         AddChild(jumpTimer);
         groundedTimer = new Timer { OneShot = true, WaitTime = coyoteTime };
         AddChild(groundedTimer);
+
+        startTime = Time.GetTicksMsec();
     }
 
     private void OnHitboxAreaEntered(Area2D area)
@@ -51,9 +62,21 @@ public partial class BananasPlayer : CharacterBody2D
             return;
         if (area.IsInGroup("banana"))
         {
+            bananaCount++;
             bananaPlayer.Play();
             gotBanana = true;
             area.QueueFree();
+            if (bananaCount >= 5)
+            {
+                doorPlayer.Play();
+                disabled = true;
+                Velocity = Vector2.Zero;
+                sprite.Stop();
+                Timer nextTimer = new Timer { OneShot = true, WaitTime = 0.5f };
+                AddChild(nextTimer);
+                nextTimer.Start();
+                nextTimer.Timeout += NextLevel;
+            }
         }
         else if (area.IsInGroup("key"))
         {
@@ -83,16 +106,8 @@ public partial class BananasPlayer : CharacterBody2D
             Velocity = Vector2.Zero;
             sprite.Stop();
             doorPlayer.Play();
-            SaveManager.Data.BananasData.Levels[currentLevelIdx].Finished = true;
-            SaveManager.Data.BananasData.CurrentLevel = currentLevelIdx + 1;
-            SaveManager.Data.BananasData.Levels[currentLevelIdx].GotBanana = gotBanana;
-            SaveManager.Save();
             doorSprite.Play();
-            doorSprite.AnimationFinished += () =>
-            {
-                if (nextLevelPath != "")
-                    GetTree().CallDeferred(SceneTree.MethodName.ChangeSceneToFile, nextLevelPath);
-            };
+            doorSprite.AnimationFinished += NextLevel;
         }
         else if (area.IsInGroup("spring"))
         {
@@ -123,6 +138,17 @@ public partial class BananasPlayer : CharacterBody2D
     {
         if (disabled)
             return;
+
+        if (timeLimit != 0)
+        {
+            ulong dif = Time.GetTicksMsec() - startTime;
+            timeLimitLabel.Text = Mathf.Max((timeLimit - dif / 1000), 0).ToString();
+            if (dif > timeLimit * 1000)
+            {
+                Die();
+                return;
+            }
+        }
 
         // source: https://kidscancode.org/godot_recipes/4.x/physics/character_vs_rigid
         for (int i = 0; i < GetSlideCollisionCount(); i++)
@@ -191,6 +217,7 @@ public partial class BananasPlayer : CharacterBody2D
         if (Position.Y > 0)
         {
             Die();
+            return;
         }
 
         MoveAndSlide();
@@ -206,5 +233,16 @@ public partial class BananasPlayer : CharacterBody2D
         {
             GetTree().ReloadCurrentScene();
         };
+    }
+
+    private void NextLevel()
+    {
+        SaveManager.Data.BananasData.Levels[currentLevelIdx].Finished = true;
+        SaveManager.Data.BananasData.CurrentLevel = currentLevelIdx + 1;
+        SaveManager.Data.BananasData.Levels[currentLevelIdx].GotBanana = gotBanana;
+        SaveManager.Save();
+        if (nextLevelPath != "")
+            GetTree().CallDeferred(SceneTree.MethodName.ChangeSceneToFile, nextLevelPath);
+        GD.PushWarning("no next level path");
     }
 }

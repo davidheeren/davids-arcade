@@ -85,6 +85,6 @@ position = Vector2(816, -48)
 [node name="BananasPlayer" parent="." unique_id=578887526 node_paths=PackedStringArray("portalLocation", "bars") instance=ExtResource("13_2jab8")]
 position = Vector2(80, -88)
 currentLevelIdx = 2
-nextLevelPath = "uid://rx668ipty0t7"
+nextLevelPath = "uid://13ci8ciivxx5"
 portalLocation = NodePath("../PortalLocation")
 bars = [NodePath("../BananasBars1"), NodePath("../BananasBars2"), NodePath("../BananasBars3")]
