@@ -9,6 +9,7 @@
 [ext_resource type="AudioStream" uid="uid://covqcyhgndht4" path="res://Bananas/Sound/BananasSpring.wav" id="6_y57ig"]
 [ext_resource type="AudioStream" uid="uid://cmxo4s8ix15tr" path="res://Bananas/Sound/BananaCollect.wav" id="7_y57ig"]
 [ext_resource type="AudioStream" uid="uid://e112fthu0bur" path="res://Bananas/Sound/BananasKey.wav" id="8_hocgm"]
+[ext_resource type="AudioStream" uid="uid://bjm3ebt7nx8ek" path="res://Bananas/Sound/BananasTeleport.wav" id="9_1tkxh"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_iaskr"]
 radius = 8.0
@@ -24,7 +25,7 @@ random_volume_offset_db = 2.0
 streams_count = 1
 stream_0/stream = ExtResource("5_bu1tq")
 
-[node name="BananasPlayer" type="CharacterBody2D" unique_id=578887526 node_paths=PackedStringArray("sprite", "hitbox", "impactPlayer", "doorPlayer", "jumpPlayer", "springPlayer", "bananaPlayer", "keyPlayer") groups=["player"]]
+[node name="BananasPlayer" type="CharacterBody2D" unique_id=578887526 node_paths=PackedStringArray("sprite", "hitbox", "impactPlayer", "doorPlayer", "jumpPlayer", "springPlayer", "bananaPlayer", "keyPlayer", "teleportPlayer") groups=["player"]]
 platform_on_leave = 2
 script = ExtResource("1_5dg17")
 speed = 150
@@ -39,6 +40,7 @@ jumpPlayer = NodePath("SoundEffects/JumpPlayer")
 springPlayer = NodePath("SoundEffects/SpringPlayer")
 bananaPlayer = NodePath("SoundEffects/BananaPlayer")
 keyPlayer = NodePath("SoundEffects/KeyPlayer")
+teleportPlayer = NodePath("SoundEffects/TeleportPlayer")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=842601445]
 position = Vector2(0, 2)
@@ -82,6 +84,10 @@ bus = &"SFX"
 
 [node name="KeyPlayer" type="AudioStreamPlayer" parent="SoundEffects" unique_id=1887844534]
 stream = ExtResource("8_hocgm")
+bus = &"SFX"
+
+[node name="TeleportPlayer" type="AudioStreamPlayer" parent="SoundEffects" unique_id=1248344994]
+stream = ExtResource("9_1tkxh")
 bus = &"SFX"
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=314854433]

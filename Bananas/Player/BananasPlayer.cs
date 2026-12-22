@@ -18,6 +18,7 @@ public partial class BananasPlayer : CharacterBody2D
     [Export] AudioStreamPlayer springPlayer;
     [Export] AudioStreamPlayer bananaPlayer;
     [Export] AudioStreamPlayer keyPlayer;
+    [Export] AudioStreamPlayer teleportPlayer;
 
     // Per scene
     [Export] int currentLevelIdx;
@@ -124,6 +125,7 @@ public partial class BananasPlayer : CharacterBody2D
         else if (area.IsInGroup("portal"))
         {
             Velocity = Vector2.Zero;
+            teleportPlayer.Play();
             GlobalPosition = portalLocation.GlobalPosition;
         }
         else if (area.IsInGroup("hurt"))
