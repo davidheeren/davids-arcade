@@ -6,6 +6,7 @@
 [ext_resource type="TileSet" uid="uid://dabpbm4fnw4v6" path="res://Common/PlaceholderTileset.tres" id="4_gn7p2"]
 [ext_resource type="TileSet" uid="uid://b2otiux7wkuu7" path="res://Bananas/Tiles/BananasTileset.tres" id="5_xc0yc"]
 [ext_resource type="PackedScene" uid="uid://ds61o6dpvrycd" path="res://Bananas/Objects/BananasDoor.tscn" id="6_tglsh"]
+[ext_resource type="PackedScene" uid="uid://dyt58gu4dxkcx" path="res://Bananas/Objects/BananasGroundEnemy.tscn" id="8_adcal"]
 [ext_resource type="PackedScene" uid="uid://cevryr7x4w0up" path="res://Bananas/Objects/Banana.tscn" id="8_rg80n"]
 [ext_resource type="PackedScene" uid="uid://b6806uc40g1b4" path="res://Bananas/Player/BananasPlayer.tscn" id="9_kpkoy"]
 [ext_resource type="PackedScene" uid="uid://bespynlgm5scb" path="res://Bananas/Objects/BananasOrb.tscn" id="9_oe106"]
@@ -50,17 +51,30 @@ position = Vector2(88, 24)
 [node name="Banana" parent="." unique_id=429842845 instance=ExtResource("8_rg80n")]
 position = Vector2(40, 24)
 
-[node name="BananasOrb1" parent="." unique_id=2074634403 instance=ExtResource("9_oe106")]
+[node name="Orbs" type="Node" parent="." unique_id=366989193]
+
+[node name="BananasOrb1" parent="Orbs" unique_id=2074634403 instance=ExtResource("9_oe106")]
 position = Vector2(560, -48)
 
-[node name="BananasOrb2" parent="." unique_id=119657269 instance=ExtResource("9_oe106")]
+[node name="BananasOrb2" parent="Orbs" unique_id=119657269 instance=ExtResource("9_oe106")]
 position = Vector2(624, -112)
 
-[node name="BananasOrb3" parent="." unique_id=1185705728 instance=ExtResource("9_oe106")]
+[node name="BananasOrb3" parent="Orbs" unique_id=1185705728 instance=ExtResource("9_oe106")]
 position = Vector2(688, -48)
 
-[node name="BananasOrb4" parent="." unique_id=369616074 instance=ExtResource("9_oe106")]
+[node name="BananasOrb4" parent="Orbs" unique_id=369616074 instance=ExtResource("9_oe106")]
 position = Vector2(752, -112)
+
+[node name="GroundEnemies" type="Node" parent="." unique_id=593352239]
+
+[node name="BananasGroundEnemy1" parent="GroundEnemies" unique_id=330418304 instance=ExtResource("8_adcal")]
+position = Vector2(216, -45)
+
+[node name="BananasGroundEnemy2" parent="GroundEnemies" unique_id=979095254 instance=ExtResource("8_adcal")]
+position = Vector2(1584, -46)
+
+[node name="BananasGroundEnemy3" parent="GroundEnemies" unique_id=1621252013 instance=ExtResource("8_adcal")]
+position = Vector2(1808, -46)
 
 [node name="BananasPlayer" parent="." unique_id=578887526 instance=ExtResource("9_kpkoy")]
 position = Vector2(80, -80)

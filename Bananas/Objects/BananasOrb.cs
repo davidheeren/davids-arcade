@@ -7,7 +7,7 @@ public partial class BananasOrb : Area2D
     [Export] RayCast2D rayUp;
     [Export] RayCast2D rayDown;
 
-    int dir;
+    int dir = 1;
 
     public override void _Process(double delta)
     {
