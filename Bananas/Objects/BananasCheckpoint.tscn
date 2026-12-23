@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://3s32my6jeerb"]
+
+[ext_resource type="Texture2D" uid="uid://cpqk3vnjb73yx" path="res://Bananas/Objects/BananasFlag.png" id="1_pxu30"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xc0yc"]
+size = Vector2(32, 32)
+
+[node name="BananasCheckpoint" type="Area2D" unique_id=1556690366 groups=["checkpoint"]]
+collision_layer = 3
+collision_mask = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2037096531]
+texture = ExtResource("1_pxu30")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=541712893]
+shape = SubResource("RectangleShape2D_xc0yc")

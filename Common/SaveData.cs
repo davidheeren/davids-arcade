@@ -1,4 +1,5 @@
 using System.Linq;
+using Godot;
 
 public class SaveData
 {
@@ -19,6 +20,8 @@ public class BananasLevelData
 {
     public bool GotBanana { get; set; }
     public bool Finished { get; set; }
+    public Vector2 Spawn { get; set; }
+    public int Lives { get; set; }
 }
 
 public class SettingsData

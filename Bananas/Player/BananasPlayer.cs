@@ -19,6 +19,7 @@ public partial class BananasPlayer : CharacterBody2D
     [Export] AudioStreamPlayer bananaPlayer;
     [Export] AudioStreamPlayer keyPlayer;
     [Export] AudioStreamPlayer teleportPlayer;
+    [Export] AudioStreamPlayer checkpointPlayer;
 
     // Per scene
     [Export] int currentLevelIdx;
@@ -32,6 +33,8 @@ public partial class BananasPlayer : CharacterBody2D
     [Export] float timeLimit;
     [Export] Label timeLimitLabel;
     [Export] Sprite2D backgroundGradient;
+    // Level 5 dependencies
+    [Export] int maxLives;
 
     bool disabled;
     bool gotBanana;
@@ -43,6 +46,16 @@ public partial class BananasPlayer : CharacterBody2D
     int keyCount;
     int bananaCount;
     ulong startTime;
+    int lives;
+
+    // Runs before children enter the tree, so a child Camera2D initializes
+    // at the spawn point instead of panning/flashing from the scene position
+    public override void _EnterTree()
+    {
+        Vector2 spawn = SaveManager.Data.BananasData.Levels[currentLevelIdx].Spawn;
+        if (spawn != Vector2.Zero)
+            GlobalPosition = spawn;
+    }
 
     public override void _Ready()
     {
@@ -56,6 +69,15 @@ public partial class BananasPlayer : CharacterBody2D
         AddChild(groundedTimer);
 
         startTime = Time.GetTicksMsec();
+
+        int saveLives = SaveManager.Data.BananasData.Levels[currentLevelIdx].Lives;
+        if (maxLives != 0)
+        {
+            if (saveLives != 0)
+                lives = saveLives;
+            else
+                lives = maxLives;
+        }
     }
 
     private void OnHitboxAreaEntered(Area2D area)
@@ -127,6 +149,30 @@ public partial class BananasPlayer : CharacterBody2D
             Velocity = Vector2.Zero;
             teleportPlayer.Play();
             GlobalPosition = portalLocation.GlobalPosition;
+        }
+        else if (area.IsInGroup("checkpoint"))
+        {
+            // Skip if this checkpoint is already the saved spawn (walking back through it)
+            if (SaveManager.Data.BananasData.Levels[currentLevelIdx].Spawn == area.GlobalPosition)
+                return;
+            SaveManager.Data.BananasData.Levels[currentLevelIdx].Spawn = area.GlobalPosition;
+            SaveManager.Save();
+
+            if (area.GetChildren().OfType<Sprite2D>().FirstOrDefault() is Sprite2D flag)
+            {
+                Vector2 startPos = flag.Position;
+                Tween tween = flag.CreateTween();
+                // pop up and glow
+                tween.TweenProperty(flag, "modulate", new Color(2, 2, 1), 0.1);
+                tween.Parallel().TweenProperty(flag, "position", startPos - new Vector2(0, 4), 0.1);
+                tween.Parallel().TweenProperty(flag, "scale", new Vector2(1.3f, 1.3f), 0.1);
+                // settle back
+                tween.TweenProperty(flag, "modulate", Colors.White, 0.3);
+                tween.Parallel().TweenProperty(flag, "position", startPos, 0.3)
+                    .SetTrans(Tween.TransitionType.Bounce).SetEase(Tween.EaseType.Out);
+                tween.Parallel().TweenProperty(flag, "scale", Vector2.One, 0.3);
+            }
+            checkpointPlayer.Play();
         }
         else if (area.IsInGroup("hurt"))
         {
@@ -244,6 +290,21 @@ public partial class BananasPlayer : CharacterBody2D
         disabled = true;
         sprite.Play("die");
         impactPlayer.Play();
+        if (maxLives != 0)
+        {
+            BananasLevelData level = SaveManager.Data.BananasData.Levels[currentLevelIdx];
+            if (lives <= 1 || level.Spawn == Vector2.Zero)
+            {
+                // Out of lives: back to level start, lives refill on reload
+                level.Lives = 0;
+                level.Spawn = Vector2.Zero;
+            }
+            else
+            {
+                level.Lives = lives - 1;
+            }
+            SaveManager.Save();
+        }
         sprite.AnimationFinished += () =>
         {
             GetTree().ReloadCurrentScene();
@@ -254,7 +315,11 @@ public partial class BananasPlayer : CharacterBody2D
     {
         SaveManager.Data.BananasData.Levels[currentLevelIdx].Finished = true;
         SaveManager.Data.BananasData.CurrentLevel = currentLevelIdx + 1;
-        SaveManager.Data.BananasData.Levels[currentLevelIdx].GotBanana = gotBanana;
+        if (!SaveManager.Data.BananasData.Levels[currentLevelIdx].GotBanana)
+            SaveManager.Data.BananasData.Levels[currentLevelIdx].GotBanana = gotBanana;
+        // Replaying the level starts fresh
+        SaveManager.Data.BananasData.Levels[currentLevelIdx].Spawn = Vector2.Zero;
+        SaveManager.Data.BananasData.Levels[currentLevelIdx].Lives = 0;
         SaveManager.Save();
         if (nextLevelPath != "")
             GetTree().CallDeferred(SceneTree.MethodName.ChangeSceneToFile, nextLevelPath);

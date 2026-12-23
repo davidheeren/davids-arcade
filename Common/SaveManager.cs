@@ -4,7 +4,7 @@ using Godot;
 public static class SaveManager
 {
     const string Path = "user://save.json";
-    static readonly JsonSerializerOptions Opts = new() { WriteIndented = true };
+    static readonly JsonSerializerOptions Opts = new() { WriteIndented = true, IncludeFields = true }; // fields needed for Godot structs (Vector2.X/Y)
 
     // lazy load
     public static SaveData Data

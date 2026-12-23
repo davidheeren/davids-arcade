@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://ddi16w5io6i4e" path="res://Bananas/Objects/BananasFireball.png" id="8_ta25x"]
 [ext_resource type="PackedScene" uid="uid://b6806uc40g1b4" path="res://Bananas/Player/BananasPlayer.tscn" id="9_kpkoy"]
 [ext_resource type="PackedScene" uid="uid://bwlfxp7bvcyil" path="res://Bananas/Objects/BananasFlyingEnemy.tscn" id="9_ta25x"]
+[ext_resource type="PackedScene" uid="uid://3s32my6jeerb" path="res://Bananas/Objects/BananasCheckpoint.tscn" id="10_gn7p2"]
 
 [node name="BananaLevel1" type="Node2D" unique_id=988144185]
 
@@ -107,10 +108,16 @@ position = Vector2(2064, -885)
 [node name="BananasBat4" parent="FlyingEnemies" unique_id=1914125755 instance=ExtResource("9_ta25x")]
 position = Vector2(1744, -853)
 
+[node name="Checkpoints" type="Node2D" parent="." unique_id=235331310]
+
+[node name="BananasCheckpoint1" parent="Checkpoints" unique_id=1556690366 instance=ExtResource("10_gn7p2")]
+position = Vector2(1584, -304)
+
 [node name="BananasPlayer" parent="." unique_id=578887526 instance=ExtResource("9_kpkoy")]
 position = Vector2(80, -80)
 currentLevelIdx = 4
 nextLevelPath = "uid://rx668ipty0t7"
+maxLives = 3
 
 [node name="Camera2D" type="Camera2D" parent="BananasPlayer" unique_id=62638992]
 process_callback = 0
