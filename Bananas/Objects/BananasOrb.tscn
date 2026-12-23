@@ -1,20 +1,52 @@
 [gd_scene format=3 uid="uid://bespynlgm5scb"]
 
-[ext_resource type="Texture2D" uid="uid://bffxe0fgr0hbh" path="res://Bananas/Objects/BananasOrb.png" id="1_qct2n"]
-[ext_resource type="Script" uid="uid://b8hgnb6uvtm6c" path="res://Bananas/Objects/BananasOrb.cs" id="1_sxs3a"]
+[ext_resource type="Texture2D" uid="uid://ddi16w5io6i4e" path="res://Bananas/Objects/BananasFireball.png" id="2_sxs3a"]
+
+[sub_resource type="CSharpScript" id="CSharpScript_qct2n"]
+script/source = "using Godot;
+using System;
+
+public partial class BananasOrb : Area2D
+{
+    [Export] int speed = 50;
+    [Export] RayCast2D rayRight;
+    [Export] RayCast2D rayLeft;
+    [Export] Sprite2D sprite;
+
+    [Export] int dir = 1;
+
+    public override void _Process(double delta)
+    {
+        if (RayCollide(rayRight))
+            dir = -1;
+        if (RayCollide(rayLeft))
+            dir = 1;
+        sprite.FlipH = dir != 1;
+        Position += Vector2.Right * speed * dir * (float)delta;
+    }
+
+    private bool RayCollide(RayCast2D ray)
+    {
+        if (!ray.IsColliding())
+            return false;
+        return ray.GetCollider() is not BananasPlayer;
+    }
+"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_owrd5"]
 radius = 11.0
 
-[node name="BananasOrb" type="Area2D" unique_id=2074634403 node_paths=PackedStringArray("rayUp", "rayDown") groups=["hurt"]]
+[node name="BananasOrb" type="Area2D" unique_id=2074634403 node_paths=PackedStringArray("rayUp", "rayDown", "sprite") groups=["hurt"]]
 collision_layer = 2
 collision_mask = 2
-script = ExtResource("1_sxs3a")
+script = SubResource("CSharpScript_qct2n")
 rayUp = NodePath("RaycastUp")
 rayDown = NodePath("RaycastDown")
+sprite = NodePath("Sprite2D")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=500473694]
-texture = ExtResource("1_qct2n")
+rotation = 1.5707964
+texture = ExtResource("2_sxs3a")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1631319352]
 shape = SubResource("CircleShape2D_owrd5")

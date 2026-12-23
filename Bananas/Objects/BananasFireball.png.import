@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bffxe0fgr0hbh"
-path="res://.godot/imported/BananasOrb.png-b9390e0f8b2c9dd7d766bc69e03ee940.ctex"
+uid="uid://ddi16w5io6i4e"
+path="res://.godot/imported/BananasFireball.png-e804b6fabb3943f0ccdeefe8d4fa87d4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Bananas/Objects/BananasOrb.png"
-dest_files=["res://.godot/imported/BananasOrb.png-b9390e0f8b2c9dd7d766bc69e03ee940.ctex"]
+source_file="res://Bananas/Objects/BananasFireball.png"
+dest_files=["res://.godot/imported/BananasFireball.png-e804b6fabb3943f0ccdeefe8d4fa87d4.ctex"]
 
 [params]
 

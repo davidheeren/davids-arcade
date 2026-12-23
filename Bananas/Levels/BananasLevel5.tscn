@@ -6,10 +6,10 @@
 [ext_resource type="TileSet" uid="uid://dabpbm4fnw4v6" path="res://Common/PlaceholderTileset.tres" id="4_gn7p2"]
 [ext_resource type="TileSet" uid="uid://b2otiux7wkuu7" path="res://Bananas/Tiles/BananasTileset.tres" id="5_xc0yc"]
 [ext_resource type="PackedScene" uid="uid://ds61o6dpvrycd" path="res://Bananas/Objects/BananasDoor.tscn" id="6_tglsh"]
-[ext_resource type="PackedScene" uid="uid://dyt58gu4dxkcx" path="res://Bananas/Objects/BananasGroundEnemy.tscn" id="8_adcal"]
+[ext_resource type="PackedScene" uid="uid://dyt58gu4dxkcx" path="res://Bananas/Objects/BananasMovingEnemy.tscn" id="8_adcal"]
 [ext_resource type="PackedScene" uid="uid://cevryr7x4w0up" path="res://Bananas/Objects/Banana.tscn" id="8_rg80n"]
+[ext_resource type="Texture2D" uid="uid://ddi16w5io6i4e" path="res://Bananas/Objects/BananasFireball.png" id="8_ta25x"]
 [ext_resource type="PackedScene" uid="uid://b6806uc40g1b4" path="res://Bananas/Player/BananasPlayer.tscn" id="9_kpkoy"]
-[ext_resource type="PackedScene" uid="uid://bespynlgm5scb" path="res://Bananas/Objects/BananasOrb.tscn" id="9_oe106"]
 
 [node name="BananaLevel1" type="Node2D" unique_id=988144185]
 
@@ -22,7 +22,6 @@ tile_set = ExtResource("4_gn7p2")
 metadata/_custom_type_script = "uid://d4dlsipulgwp1"
 
 [node name="PyxelEditTilemaps" type="Node2D" parent="PyxelEditTilemapImporter" unique_id=466643546]
-visible = false
 position = Vector2(0, -512)
 
 [node name="Layer1" type="TileMapLayer" parent="PyxelEditTilemapImporter/PyxelEditTilemaps" unique_id=1590650997]
@@ -53,22 +52,38 @@ position = Vector2(40, 24)
 
 [node name="Orbs" type="Node" parent="." unique_id=366989193]
 
-[node name="BananasOrb1" parent="Orbs" unique_id=2074634403 instance=ExtResource("9_oe106")]
+[node name="BananasOrb1" parent="Orbs" unique_id=330418304 instance=ExtResource("8_adcal")]
 position = Vector2(560, -48)
+rotation = 1.5707964
 
-[node name="BananasOrb2" parent="Orbs" unique_id=119657269 instance=ExtResource("9_oe106")]
+[node name="Sprite2D" parent="Orbs/BananasOrb1" index="0" unique_id=282374034]
+texture = ExtResource("8_ta25x")
+
+[node name="BananasOrb2" parent="Orbs" unique_id=1367460489 instance=ExtResource("8_adcal")]
 position = Vector2(624, -112)
+rotation = 1.5707964
 
-[node name="BananasOrb3" parent="Orbs" unique_id=1185705728 instance=ExtResource("9_oe106")]
+[node name="Sprite2D" parent="Orbs/BananasOrb2" index="0" unique_id=282374034]
+texture = ExtResource("8_ta25x")
+
+[node name="BananasOrb3" parent="Orbs" unique_id=1001530375 instance=ExtResource("8_adcal")]
 position = Vector2(688, -48)
+rotation = 1.5707964
 
-[node name="BananasOrb4" parent="Orbs" unique_id=369616074 instance=ExtResource("9_oe106")]
+[node name="Sprite2D" parent="Orbs/BananasOrb3" index="0" unique_id=282374034]
+texture = ExtResource("8_ta25x")
+
+[node name="BananasOrb4" parent="Orbs" unique_id=31745743 instance=ExtResource("8_adcal")]
 position = Vector2(752, -112)
+rotation = 1.5707964
+
+[node name="Sprite2D" parent="Orbs/BananasOrb4" index="0" unique_id=282374034]
+texture = ExtResource("8_ta25x")
 
 [node name="GroundEnemies" type="Node" parent="." unique_id=593352239]
 
-[node name="BananasGroundEnemy1" parent="GroundEnemies" unique_id=330418304 instance=ExtResource("8_adcal")]
-position = Vector2(216, -45)
+[node name="BananasGroundEnemy1" parent="GroundEnemies" unique_id=312001965 instance=ExtResource("8_adcal")]
+position = Vector2(208, -45)
 
 [node name="BananasGroundEnemy2" parent="GroundEnemies" unique_id=979095254 instance=ExtResource("8_adcal")]
 position = Vector2(1584, -46)
@@ -90,3 +105,8 @@ position_smoothing_speed = 10.0
 z_index = -10
 scale = Vector2(1.75, 2.479)
 texture = ExtResource("1_oe106")
+
+[editable path="Orbs/BananasOrb1"]
+[editable path="Orbs/BananasOrb2"]
+[editable path="Orbs/BananasOrb3"]
+[editable path="Orbs/BananasOrb4"]

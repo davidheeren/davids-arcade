@@ -1,21 +1,21 @@
 [gd_scene format=3 uid="uid://dyt58gu4dxkcx"]
 
-[ext_resource type="Script" uid="uid://bajvnea3yyjxn" path="res://Bananas/Objects/BananasGroundEnemy.cs" id="1_2nrx4"]
-[ext_resource type="Texture2D" uid="uid://b2t8flqwhljwi" path="res://Bananas/Objects/BananasSkeletonCrawler.png" id="1_74w6i"]
+[ext_resource type="Script" uid="uid://bajvnea3yyjxn" path="res://Bananas/Objects/BananasMovingEnemy.cs" id="1_sul4o"]
+[ext_resource type="Texture2D" uid="uid://b2t8flqwhljwi" path="res://Bananas/Objects/BananasSkeletonCrawler.png" id="2_v2r4s"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_3gyl7"]
 radius = 12.0
 
-[node name="BananasGroundEnemy" type="Area2D" unique_id=330418304 node_paths=PackedStringArray("rayRight", "rayLeft", "sprite") groups=["hurt"]]
+[node name="BananasMovingEnemy" type="Area2D" unique_id=330418304 node_paths=PackedStringArray("rayRight", "rayLeft", "sprite") groups=["hurt"]]
 collision_layer = 2
 collision_mask = 2
-script = ExtResource("1_2nrx4")
+script = ExtResource("1_sul4o")
 rayRight = NodePath("RayRight")
 rayLeft = NodePath("RayLeft")
 sprite = NodePath("Sprite2D")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=282374034]
-texture = ExtResource("1_74w6i")
+texture = ExtResource("2_v2r4s")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1532231193]
 shape = SubResource("CircleShape2D_3gyl7")
