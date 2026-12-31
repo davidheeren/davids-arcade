@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://wc6nxvpvqb0"]
 
-[ext_resource type="Texture2D" uid="uid://e2qym1f0w5em" path="res://Bananas/Backkground/FantasyField-BgLayer1.png" id="1_l8h6n"]
+[ext_resource type="Texture2D" uid="uid://7dcnhyopnfjb" path="res://Bananas/Backkground/FantasyField-Gradient.png" id="1_eta4t"]
 [ext_resource type="PackedScene" uid="uid://dqrdsy6kig5ny" path="res://Bananas/Backkground/BananasBackground.tscn" id="2_d76it"]
 [ext_resource type="Script" uid="uid://d4dlsipulgwp1" path="res://EditorScripts/PyxelEditTilemapImporter.gd" id="3_dx0j1"]
 [ext_resource type="TileSet" uid="uid://dabpbm4fnw4v6" path="res://Common/PlaceholderTileset.tres" id="4_oo6pf"]
@@ -24,8 +24,8 @@ position = Vector2(480, -270)
 
 [node name="Gradient" type="Sprite2D" parent="Camera2D" unique_id=116571834]
 z_index = -10
-scale = Vector2(1.5000001, 2.125)
-texture = ExtResource("1_l8h6n")
+scale = Vector2(32, 1)
+texture = ExtResource("1_eta4t")
 
 [node name="Background" parent="." unique_id=1616600947 instance=ExtResource("2_d76it")]
 
