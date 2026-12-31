@@ -31,6 +31,7 @@ platform_on_leave = 2
 script = ExtResource("1_5dg17")
 speed = 150
 jumpSpeed = 275
+springSpeed = 125
 pushForce = 10
 coyoteTime = 0.2
 sprite = NodePath("AnimatedSprite2D")

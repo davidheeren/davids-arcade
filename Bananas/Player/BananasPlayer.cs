@@ -6,9 +6,12 @@ public partial class BananasPlayer : CharacterBody2D
 {
     [Export] int speed = 100;
     [Export] int jumpSpeed = 100;
+    [Export] int springSpeed = 100;
     [Export] int pushForce = 80;
     [Export] float coyoteTime = 0.1f;
     [Export] float jumpBufferTime = 0.1f;
+    [Export] float springBufferTime = 0.2f;
+    [Export] float springLateTime = 0.1f;
 
     [Export] AnimatedSprite2D sprite;
     [Export] Area2D hitbox;
@@ -41,7 +44,10 @@ public partial class BananasPlayer : CharacterBody2D
 
     Timer jumpTimer;
     Timer groundedTimer;
+    Timer springBufferTimer;
+    Timer springLateTimer;
     bool flashing;
+    bool jumping;
 
     int keyCount;
     int bananaCount;
@@ -67,6 +73,10 @@ public partial class BananasPlayer : CharacterBody2D
         AddChild(jumpTimer);
         groundedTimer = new Timer { OneShot = true, WaitTime = coyoteTime };
         AddChild(groundedTimer);
+        springBufferTimer = new Timer { OneShot = true, WaitTime = springBufferTime };
+        AddChild(springBufferTimer);
+        springLateTimer = new Timer { OneShot = true, WaitTime = springLateTime };
+        AddChild(springLateTimer);
 
         startTime = Time.GetTicksMsec();
 
@@ -137,10 +147,7 @@ public partial class BananasPlayer : CharacterBody2D
         {
             if (Velocity.Y > 50)
             {
-                if (Input.IsActionPressed("action_1"))
-                    Velocity = new Vector2(Velocity.X, -Velocity.Y - (jumpSpeed / 2));
-                else
-                    Velocity = new Vector2(Velocity.X, -Velocity.Y - (jumpSpeed / 4));
+                SpringJump();
                 springPlayer.Play();
             }
         }
@@ -178,10 +185,7 @@ public partial class BananasPlayer : CharacterBody2D
         {
             if (area.IsInGroup("enemy-bounce") && Velocity.Y > 10)
             {
-                if (Input.IsActionPressed("action_1"))
-                    Velocity = new Vector2(Velocity.X, -Velocity.Y - (jumpSpeed / 2));
-                else
-                    Velocity = new Vector2(Velocity.X, -Velocity.Y - (jumpSpeed / 4));
+                SpringJump();
             }
             else
                 Die();
@@ -245,9 +249,24 @@ public partial class BananasPlayer : CharacterBody2D
         }
 
         if (IsOnFloor())
+        {
             groundedTimer.Start();
+            jumping = false;
+            springLateTimer.Stop();
+        }
         if (Input.IsActionJustPressed("action_1"))
+        {
             jumpTimer.Start();
+            springBufferTimer.Start();
+
+            // Pressed just after an unboosted bounce
+            if (!springLateTimer.IsStopped() && Velocity.Y < 0)
+            {
+                Velocity = new Vector2(Velocity.X, Velocity.Y - springSpeed);
+                jumping = true;
+                springLateTimer.Stop();
+            }
+        }
 
         // Move
         float dir = Input.GetAxis("move_left", "move_right");
@@ -279,6 +298,7 @@ public partial class BananasPlayer : CharacterBody2D
         if (!jumpTimer.IsStopped() && !groundedTimer.IsStopped())
         {
             Velocity = new Vector2(Velocity.X, -jumpSpeed);
+            jumping = true;
             jumpTimer.Stop();
             groundedTimer.Stop();
             jumpPlayer.Play();
@@ -286,9 +306,11 @@ public partial class BananasPlayer : CharacterBody2D
         }
 
         // Cancel jump
-        if (Input.IsActionJustReleased("action_1") && Velocity.Y < 0)
+        if (Input.IsActionJustReleased("action_1") && Velocity.Y < 0 && jumping)
         {
-            float newSpeed = Velocity.Y + jumpSpeed / 2;
+            float subSpeed = Velocity.Y + jumpSpeed / 2;
+            float divSpeed = Velocity.Y / 2f;
+            float newSpeed = Mathf.Max(subSpeed, divSpeed);
             Velocity = new Vector2(Velocity.X, Mathf.Min(newSpeed, 0));
         }
 
@@ -332,6 +354,25 @@ public partial class BananasPlayer : CharacterBody2D
         {
             GetTree().ReloadCurrentScene();
         };
+    }
+
+    private void SpringJump()
+    {
+        if (!springBufferTimer.IsStopped())
+        {
+            Velocity = new Vector2(Velocity.X, -Velocity.Y - springSpeed);
+            jumping = true;
+            springBufferTimer.Stop();
+            springLateTimer.Stop();
+        }
+        else
+        {
+            Velocity = new Vector2(Velocity.X, -Velocity.Y);
+            jumping = false;
+            springLateTimer.Start();
+        }
+        jumpTimer.Stop();
+        groundedTimer.Stop();
     }
 
     private void NextLevel()
