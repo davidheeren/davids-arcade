@@ -128,6 +128,7 @@ joypads/ignore_joypad_on_unfocused_application=true
 
 3d/physics_engine="Jolt Physics"
 2d/default_gravity=480.0
+common/physics_interpolation=true
 
 [rendering]
 
