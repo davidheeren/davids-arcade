@@ -85,13 +85,13 @@ texture = ExtResource("8_ta25x")
 
 [node name="GroundEnemies" type="Node2D" parent="." unique_id=593352239]
 
-[node name="BananasGroundEnemy1" parent="GroundEnemies" unique_id=312001965 instance=ExtResource("8_adcal")]
+[node name="BananasGroundEnemy1" parent="GroundEnemies" unique_id=312001965 groups=["enemy-bounce"] instance=ExtResource("8_adcal")]
 position = Vector2(208, -45)
 
-[node name="BananasGroundEnemy2" parent="GroundEnemies" unique_id=979095254 instance=ExtResource("8_adcal")]
+[node name="BananasGroundEnemy2" parent="GroundEnemies" unique_id=979095254 groups=["enemy-bounce"] instance=ExtResource("8_adcal")]
 position = Vector2(1584, -46)
 
-[node name="BananasGroundEnemy3" parent="GroundEnemies" unique_id=1621252013 instance=ExtResource("8_adcal")]
+[node name="BananasGroundEnemy3" parent="GroundEnemies" unique_id=1621252013 groups=["enemy-bounce"] instance=ExtResource("8_adcal")]
 position = Vector2(1808, -46)
 
 [node name="FlyingEnemies" type="Node2D" parent="." unique_id=1325567948]

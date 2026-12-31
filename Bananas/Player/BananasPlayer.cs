@@ -179,7 +179,15 @@ public partial class BananasPlayer : CharacterBody2D
         }
         else if (area.IsInGroup("hurt"))
         {
-            Die();
+            if (area.IsInGroup("enemy-bounce") && Velocity.Y > 10)
+            {
+                if (Input.IsActionPressed("action_1"))
+                    Velocity = new Vector2(Velocity.X, -Velocity.Y - (jumpSpeed / 2));
+                else
+                    Velocity = new Vector2(Velocity.X, -Velocity.Y - (jumpSpeed / 4));
+            }
+            else
+                Die();
         }
     }
 
