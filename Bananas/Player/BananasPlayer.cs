@@ -48,6 +48,9 @@ public partial class BananasPlayer : CharacterBody2D
     ulong startTime;
     int lives;
 
+    // Debug level keys 0-5: last frame's pressed state, to act only on the press
+    bool[] levelKeysHeld = new bool[6];
+
     // Runs before children enter the tree, so a child Camera2D initializes
     // at the spawn point instead of panning/flashing from the scene position
     public override void _EnterTree()
@@ -189,6 +192,21 @@ public partial class BananasPlayer : CharacterBody2D
 
     public override void _PhysicsProcess(double delta)
     {
+        // Debug: 0 restarts the level, 1-5 jump to that level
+        for (int i = 0; i <= 5; i++)
+        {
+            bool pressed = Input.IsKeyPressed(Key.Key0 + i);
+            bool justPressed = pressed && !levelKeysHeld[i];
+            levelKeysHeld[i] = pressed;
+            if (!justPressed)
+                continue;
+            if (i == 0)
+                GetTree().CallDeferred(SceneTree.MethodName.ReloadCurrentScene);
+            else
+                GetTree().CallDeferred(SceneTree.MethodName.ChangeSceneToFile, $"res://Bananas/Levels/BananasLevel{i}.tscn");
+            return;
+        }
+
         if (disabled)
             return;
 
