@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://bbhk3elyt6ayq"]
 
-[ext_resource type="PackedScene" uid="uid://dqrdsy6kig5ny" path="res://Bananas/Backkground/BananasBackground.tscn" id="2_adcal"]
+[ext_resource type="PackedScene" uid="uid://dqrdsy6kig5ny" path="res://Bananas/Background/BananasBackground.tscn" id="2_adcal"]
 [ext_resource type="Script" uid="uid://d4dlsipulgwp1" path="res://EditorScripts/PyxelEditTilemapImporter.gd" id="3_ta25x"]
 [ext_resource type="TileSet" uid="uid://dabpbm4fnw4v6" path="res://Common/PlaceholderTileset.tres" id="4_gn7p2"]
 [ext_resource type="TileSet" uid="uid://b2otiux7wkuu7" path="res://Bananas/Tiles/BananasTileset.tres" id="5_xc0yc"]
@@ -11,7 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://b6806uc40g1b4" path="res://Bananas/Player/BananasPlayer.tscn" id="9_kpkoy"]
 [ext_resource type="PackedScene" uid="uid://bwlfxp7bvcyil" path="res://Bananas/Objects/BananasFlyingEnemy.tscn" id="9_ta25x"]
 [ext_resource type="PackedScene" uid="uid://3s32my6jeerb" path="res://Bananas/Objects/BananasCheckpoint.tscn" id="10_gn7p2"]
-[ext_resource type="Texture2D" uid="uid://7dcnhyopnfjb" path="res://Bananas/Backkground/FantasyField-Gradient.png" id="12_gn7p2"]
+[ext_resource type="Texture2D" uid="uid://7dcnhyopnfjb" path="res://Bananas/Background/FantasyField-Gradient.png" id="12_gn7p2"]
 
 [node name="BananaLevel1" type="Node2D" unique_id=988144185]
 
