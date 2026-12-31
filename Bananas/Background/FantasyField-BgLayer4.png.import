@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bf283yaocwtlk"
-path="res://.godot/imported/FantasyField-BgLayer4.png-f9c4f4351399b3793bdccc92e6355da1.ctex"
+path="res://.godot/imported/FantasyField-BgLayer4.png-1ea6c5b0130abb1714d9c6b3899fc02c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Bananas/Backkground/FantasyField-BgLayer4.png"
-dest_files=["res://.godot/imported/FantasyField-BgLayer4.png-f9c4f4351399b3793bdccc92e6355da1.ctex"]
+source_file="res://Bananas/Background/FantasyField-BgLayer4.png"
+dest_files=["res://.godot/imported/FantasyField-BgLayer4.png-1ea6c5b0130abb1714d9c6b3899fc02c.ctex"]
 
 [params]
 
