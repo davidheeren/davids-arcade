@@ -48,11 +48,9 @@ public partial class BananasPlayer : CharacterBody2D
     ulong startTime;
     int lives;
 
-    // Debug level keys 0-5: last frame's pressed state, to act only on the press
+    // Debug level keys 0-5: last frame's pressed state
     bool[] levelKeysHeld = new bool[6];
 
-    // Runs before children enter the tree, so a child Camera2D initializes
-    // at the spawn point instead of panning/flashing from the scene position
     public override void _EnterTree()
     {
         Vector2 spawn = SaveManager.Data.BananasData.Levels[currentLevelIdx].Spawn;
@@ -65,7 +63,6 @@ public partial class BananasPlayer : CharacterBody2D
         hitbox.BodyEntered += OnHitboxBodyEntered;
         hitbox.AreaEntered += OnHitboxAreaEntered;
 
-        // WaitTime must be > 0 or Godot keeps the 1s default
         jumpTimer = new Timer { OneShot = true, WaitTime = jumpBufferTime };
         AddChild(jumpTimer);
         groundedTimer = new Timer { OneShot = true, WaitTime = coyoteTime };
@@ -218,6 +215,7 @@ public partial class BananasPlayer : CharacterBody2D
         if (disabled)
             return;
 
+        // Flashing background for Level 4
         if (timeLimit != 0)
         {
             ulong dif = Time.GetTicksMsec() - startTime;
@@ -290,7 +288,6 @@ public partial class BananasPlayer : CharacterBody2D
         // Cancel jump
         if (Input.IsActionJustReleased("action_1") && Velocity.Y < 0)
         {
-            // Velocity = new Vector2(Velocity.X, Velocity.Y / 2);
             float newSpeed = Velocity.Y + jumpSpeed / 2;
             Velocity = new Vector2(Velocity.X, Mathf.Min(newSpeed, 0));
         }
