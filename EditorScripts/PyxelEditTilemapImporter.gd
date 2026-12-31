@@ -17,7 +17,11 @@ func load_json(filepath):
 		return {}
 
 func draw_tilemap_from_json(json):
-	
+	if not Engine.is_editor_hint():
+		return
+	# Looked up at runtime so the script still parses in exported builds (no EditorInterface there).
+	var scene_root: Node = Engine.get_singleton("EditorInterface").get_edited_scene_root()
+
 	var mapMeta = {
 		'num_layers': len(json.layers),
 		'cell_size': Vector2(json.tilewidth, json.tileheight),
@@ -28,8 +32,8 @@ func draw_tilemap_from_json(json):
 	var maps = []
 	var tilemapsParent = Node2D.new()
 	tilemapsParent.set_name("PyxelEditTilemaps")
-	EditorInterface.get_edited_scene_root().add_child(tilemapsParent)
-	tilemapsParent.set_owner(EditorInterface.get_edited_scene_root())
+	scene_root.add_child(tilemapsParent)
+	tilemapsParent.set_owner(scene_root)
 
 	for l in json.layers:
 		var tm = TileMapLayer.new() # Instantiate tilemap node
@@ -45,7 +49,7 @@ func draw_tilemap_from_json(json):
 	
 	for tm in maps:
 		tilemapsParent.add_child(tm)
-		tm.set_owner(EditorInterface.get_edited_scene_root())
+		tm.set_owner(scene_root)
 
 
 # Called when the node enters the scene tree for the first time.
